@@ -2509,6 +2509,745 @@
         display: none;
       }
     }
+
+    /* Cargo choreography: lift, stack, enter, reveal. */
+    .cargo-story {
+      --cargo-progress: 0;
+      position: relative;
+      width: 100%;
+      height: 500vh;
+      color: #172026;
+      background: #e9e5da;
+      isolation: isolate;
+    }
+
+    .cargo-sticky {
+      position: sticky;
+      top: 68px;
+      width: 100%;
+      height: calc(100svh - 68px);
+      min-height: 620px;
+      overflow: hidden;
+      display: block;
+      background: #ece8dd;
+    }
+
+    .cargo-scene {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(45, 53, 55, 0.035) 1px, transparent 1px),
+        linear-gradient(rgba(45, 53, 55, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.92), transparent 34%),
+        linear-gradient(180deg, #f5f2e9, #e5e0d4);
+      background-size: 56px 56px, 56px 56px, auto, auto;
+      transform-origin: 50% 52%;
+      will-change: transform, opacity, filter;
+    }
+
+    .cargo-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(116deg, transparent 0 29%, rgba(255,255,255,0.68) 29% 43%, transparent 43%),
+        radial-gradient(circle at 82% 18%, rgba(238, 115, 28, 0.08), transparent 24%);
+    }
+
+    .cargo-copy {
+      position: absolute;
+      left: max(5vw, 48px);
+      top: clamp(56px, 10vh, 92px);
+      z-index: 20;
+      width: min(480px, 40vw);
+      will-change: transform, opacity;
+    }
+
+    .cargo-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: #08775f;
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .cargo-kicker::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: #08775f;
+    }
+
+    .cargo-copy h2 {
+      max-width: 520px;
+      margin-bottom: 14px;
+      color: #162028;
+      font-size: clamp(40px, 4.8vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+    }
+
+    .cargo-copy h2 span {
+      color: #e65d12;
+    }
+
+    .cargo-copy p {
+      max-width: 450px;
+      color: #626a6d;
+      font-size: 15px;
+    }
+
+    .cargo-yard {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+    }
+
+    .yard-label {
+      position: absolute;
+      right: max(4vw, 34px);
+      top: 28px;
+      z-index: 15;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #4d575b;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .yard-label b {
+      padding: 7px 10px;
+      border: 1px solid #9fa19a;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.64);
+      color: #0b765d;
+      box-shadow: 0 1px 0 #fff inset;
+    }
+
+    .cargo-ground {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8%;
+      height: 20px;
+      border-top: 2px solid #252d31;
+      background:
+        repeating-linear-gradient(135deg, #30383b 0 16px, #f0a127 16px 32px);
+      box-shadow: 0 6px 0 rgba(25,31,34,0.16), 0 -1px 0 rgba(255,255,255,0.5);
+    }
+
+    .cargo-crane {
+      position: absolute;
+      left: 7%;
+      bottom: calc(8% + 20px);
+      z-index: 10;
+      width: 400px;
+      height: 330px;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .crane-body {
+      position: absolute;
+      left: 0;
+      bottom: 18px;
+      width: 190px;
+      height: 58px;
+      border: 2px solid #11171a;
+      border-radius: 13px 22px 8px 8px;
+      background: linear-gradient(155deg, #f59a36, #d45713 64%, #9b3509);
+      box-shadow: 0 2px 1px rgba(255,255,255,0.38) inset, 0 -5px 5px rgba(90,25,0,0.26) inset, 0 10px 14px rgba(33,28,21,0.24);
+    }
+
+    .crane-body::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 17px;
+      height: 7px;
+      border-radius: 99px;
+      background: repeating-linear-gradient(90deg, #252d30 0 16px, #e8a12e 16px 30px);
+      box-shadow: 0 1px 1px rgba(255,255,255,0.28);
+    }
+
+    .crane-body span {
+      position: absolute;
+      right: 14px;
+      bottom: 7px;
+      color: rgba(255,255,255,0.9);
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+    }
+
+    .crane-cabin {
+      position: absolute;
+      left: 120px;
+      bottom: 74px;
+      width: 66px;
+      height: 76px;
+      border: 2px solid #11171a;
+      border-radius: 9px 9px 3px 3px;
+      background:
+        linear-gradient(145deg, rgba(105, 176, 190, 0.54), rgba(13,29,35,0.92) 58%),
+        #273337;
+      box-shadow: 0 2px 2px rgba(255,255,255,0.2) inset, 0 6px 10px rgba(0,0,0,0.22);
+    }
+
+    .crane-cabin::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 11px;
+      height: 5px;
+      background: #e7781e;
+    }
+
+    .crane-wheel {
+      position: absolute;
+      bottom: 0;
+      z-index: 4;
+      width: 48px;
+      height: 48px;
+      border: 7px solid #111618;
+      border-radius: 50%;
+      background: radial-gradient(circle, #8c9392 0 17%, #293033 18% 46%, #090c0d 47%);
+      box-shadow: 0 3px 5px rgba(0,0,0,0.42);
+    }
+
+    .crane-wheel-a { left: 22px; }
+    .crane-wheel-b { left: 134px; }
+
+    .crane-boom {
+      position: absolute;
+      left: 148px;
+      bottom: 112px;
+      width: 310px;
+      height: 28px;
+      z-index: 3;
+      transform: rotate(-38deg);
+      transform-origin: 12px 50%;
+      border: 2px solid #0c1113;
+      clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 84%);
+      background: linear-gradient(180deg, #4a5559, #1a2226 58%, #0d1214);
+      box-shadow: 0 2px 1px rgba(255,255,255,0.18) inset, 0 6px 8px rgba(0,0,0,0.25);
+      will-change: transform;
+    }
+
+    .crane-boom-line {
+      position: absolute;
+      left: 24px;
+      right: 18px;
+      top: 9px;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, #e68a25 0 18px, #20282b 18px 30px);
+    }
+
+    .crane-spreader {
+      position: absolute;
+      left: 360px;
+      top: 84px;
+      z-index: 13;
+      width: 182px;
+      height: 18px;
+      transform: translateX(-50%);
+      border: 2px solid #111719;
+      background: repeating-linear-gradient(135deg, #f0a12e 0 10px, #242c2f 10px 20px);
+      box-shadow: 0 4px 7px rgba(0,0,0,0.32);
+      will-change: transform, left, top;
+    }
+
+    .crane-spreader::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      width: 2px;
+      height: var(--cable-height, 56px);
+      transform: translateX(-50%);
+      background: #293134;
+      box-shadow: 1px 0 0 rgba(255,255,255,0.26);
+    }
+
+    .cargo-target {
+      position: absolute;
+      left: 48%;
+      bottom: calc(8% + 26px);
+      z-index: 2;
+      width: 214px;
+      height: 326px;
+      transform: translateX(-50%);
+      border: 1px dashed rgba(56, 64, 65, 0.34);
+      background: linear-gradient(180deg, transparent, rgba(27, 35, 38, 0.035));
+      opacity: 0.76;
+    }
+
+    .cargo-target small {
+      position: absolute;
+      left: 50%;
+      bottom: -24px;
+      transform: translateX(-50%);
+      color: #737a79;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .target-corner {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: #e56a17;
+      border-style: solid;
+    }
+
+    .target-corner-a { left: -1px; top: -1px; border-width: 2px 0 0 2px; }
+    .target-corner-b { right: -1px; top: -1px; border-width: 2px 2px 0 0; }
+    .target-corner-c { left: -1px; bottom: -1px; border-width: 0 0 2px 2px; }
+    .target-corner-d { right: -1px; bottom: -1px; border-width: 0 2px 2px 0; }
+
+    .cargo-module {
+      position: absolute;
+      right: 7%;
+      z-index: 8;
+      width: 198px;
+      height: 70px;
+      padding: 13px 16px 10px 46px;
+      border: 2px solid rgba(13, 18, 20, 0.76);
+      border-radius: 4px;
+      color: #f8faf7;
+      box-shadow: 0 2px 1px rgba(255,255,255,0.2) inset, 0 -4px 5px rgba(0,0,0,0.22) inset, 0 8px 13px rgba(38,31,22,0.2);
+      will-change: transform, left, top, width, height, opacity;
+    }
+
+    .cargo-module::before,
+    .cargo-module::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      bottom: 7px;
+      width: 8px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 2px;
+      background: rgba(10,15,17,0.16);
+    }
+
+    .cargo-module::before { left: 7px; }
+    .cargo-module::after { right: 7px; }
+
+    .cargo-module strong,
+    .cargo-module small {
+      display: block;
+    }
+
+    .cargo-module strong {
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.34);
+    }
+
+    .cargo-module small {
+      margin-top: 7px;
+      color: rgba(255,255,255,0.72);
+      font-size: 9px;
+      font-weight: 760;
+    }
+
+    .cargo-module .module-index {
+      position: absolute;
+      left: 19px;
+      top: 14px;
+      font: 900 9px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: rgba(255,255,255,0.64);
+    }
+
+    .cargo-module i {
+      position: absolute;
+      right: 20px;
+      top: 14px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.28);
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.18);
+    }
+
+    .module-api { bottom: calc(8% + 260px); background: linear-gradient(145deg, #3f7c9b, #174764); }
+    .module-data { bottom: calc(8% + 190px); background: linear-gradient(145deg, #d97b25, #94400c); }
+    .module-context { bottom: calc(8% + 120px); background: linear-gradient(145deg, #2f9378, #0e5a46); }
+    .module-guardrails { bottom: calc(8% + 50px); background: linear-gradient(145deg, #78618e, #463852); }
+
+    .cargo-module.is-lifting {
+      box-shadow: 0 2px 1px rgba(255,255,255,0.28) inset, 0 -4px 5px rgba(0,0,0,0.22) inset, 0 0 30px rgba(242, 127, 31, 0.18), 0 15px 20px rgba(38,31,22,0.28);
+    }
+
+    .cargo-module.is-stacked i {
+      background: #87f0ce;
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.18), 0 0 12px rgba(79, 226, 180, 0.92);
+    }
+
+    .cargo-readout {
+      position: absolute;
+      left: 5%;
+      bottom: 22px;
+      z-index: 16;
+      min-width: 224px;
+      padding: 11px 14px;
+      border: 1px solid #151c1f;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #323a3e, #171d20);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.16) inset, 0 3px 7px rgba(0,0,0,0.28);
+    }
+
+    .cargo-readout span,
+    .cargo-readout strong {
+      display: block;
+    }
+
+    .cargo-readout span {
+      color: #899395;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .cargo-readout strong {
+      margin-top: 3px;
+      color: #7be7c5;
+      font: 850 11px/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .cargo-progress {
+      position: absolute;
+      left: 50%;
+      bottom: 32px;
+      z-index: 16;
+      width: min(260px, 25vw);
+      height: 7px;
+      transform: translateX(-50%);
+      overflow: hidden;
+      border: 1px solid #8f918c;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.48);
+      box-shadow: 0 2px 3px rgba(42,42,36,0.2) inset;
+    }
+
+    .cargo-progress i {
+      display: block;
+      width: calc(var(--cargo-progress, 0) * 100%);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #e36117, #eea22e, #30a681);
+      box-shadow: 0 0 10px rgba(229, 102, 25, 0.36);
+    }
+
+    .system-interior {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(25, 125, 111, 0.3), transparent 30%),
+        linear-gradient(160deg, #07141a, #03080b 66%, #101c22);
+      transform: scale(1.06);
+      will-change: transform, opacity, clip-path;
+    }
+
+    .interior-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      background: radial-gradient(circle, transparent 28%, rgba(0,0,0,0.82) 100%);
+    }
+
+    .interior-rack {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(700px, 70vw);
+      height: min(520px, 72vh);
+      transform: translate(-50%, -50%) perspective(900px) rotateX(8deg) scale(var(--interior-scale, 0.8));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 34px;
+      border: 1px solid #303c41;
+      background: linear-gradient(180deg, rgba(35,47,52,0.76), rgba(5,11,14,0.9));
+      box-shadow: 0 0 0 10px #0a1013, 0 0 0 11px #3b4447, 0 0 70px rgba(37,220,168,0.12), 0 22px 50px rgba(0,0,0,0.56);
+    }
+
+    .interior-strip {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      padding: 18px 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.78);
+      font-size: 9px;
+      font-weight: 950;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5) inset;
+    }
+
+    .interior-strip::before {
+      content: "";
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      top: 0;
+      height: calc(var(--interior-energy, 0) * 100%);
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 10px, rgba(255,255,255,0.18) 10px 12px);
+      box-shadow: 0 0 22px currentColor;
+    }
+
+    .strip-api { color: #64c9ff; background: linear-gradient(180deg, #275f79, #112a36); }
+    .strip-data { color: #ffb35c; background: linear-gradient(180deg, #9f571c, #42220b); }
+    .strip-context { color: #61e4bc; background: linear-gradient(180deg, #176650, #0b2e25); }
+    .strip-guardrails { color: #d7a4f2; background: linear-gradient(180deg, #5c426c, #271c2e); }
+
+    .interior-pulse {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      height: 2px;
+      z-index: 3;
+      background: linear-gradient(90deg, transparent, rgba(84,224,183,0.8), transparent);
+      box-shadow: 0 0 24px rgba(72,219,176,0.5);
+      transform: translateY(var(--pulse-y, 0));
+    }
+
+    .pulse-a { top: 24%; }
+    .pulse-b { top: 50%; opacity: 0.55; }
+    .pulse-c { top: 74%; opacity: 0.3; }
+
+    .interior-copy {
+      position: absolute;
+      left: max(5vw, 40px);
+      bottom: max(7vh, 48px);
+      z-index: 14;
+      opacity: var(--interior-copy, 0);
+      transform: translateY(calc((1 - var(--interior-copy, 0)) * 28px));
+    }
+
+    .interior-copy span {
+      display: block;
+      margin-bottom: 8px;
+      color: #72e9c3;
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .interior-copy strong {
+      color: #f8f6ef;
+      font-size: clamp(40px, 6vw, 78px);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.58);
+    }
+
+    .system-handoff {
+      position: absolute;
+      inset: 0;
+      z-index: 42;
+      display: grid;
+      grid-template-columns: 0.4fr 1.2fr 0.8fr;
+      gap: 34px;
+      align-items: center;
+      padding: clamp(36px, 7vw, 100px);
+      opacity: 0;
+      pointer-events: none;
+      color: #172127;
+      background:
+        linear-gradient(90deg, rgba(28,37,41,0.05) 1px, transparent 1px),
+        linear-gradient(rgba(28,37,41,0.04) 1px, transparent 1px),
+        radial-gradient(circle at 82% 16%, rgba(238,108,26,0.11), transparent 28%),
+        #eee9dd;
+      background-size: 54px 54px, 54px 54px, auto, auto;
+      transform: translateY(8%);
+      will-change: transform, opacity;
+    }
+
+    .handoff-code {
+      align-self: stretch;
+      display: flex;
+      align-items: end;
+      padding-bottom: 10px;
+      border-right: 1px solid rgba(34,43,46,0.24);
+      color: #e25f14;
+      font: 900 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.16em;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .handoff-kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: #08765e;
+      font-size: 10px;
+      font-weight: 950;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .system-handoff h3 {
+      max-width: 690px;
+      color: #172127;
+      font-size: clamp(42px, 6.2vw, 86px);
+      line-height: 0.91;
+      letter-spacing: -0.048em;
+    }
+
+    .handoff-specs {
+      display: grid;
+      gap: 10px;
+    }
+
+    .handoff-specs span {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      border: 1px solid #b9aa8d;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #fffdf7, #e8dbc3);
+      box-shadow: 0 2px 1px #fff inset, 0 4px 0 #b19b76, 0 8px 14px rgba(70,48,24,0.14);
+      color: #515b5e;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .handoff-specs b {
+      width: 34px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      color: #fff;
+      background: linear-gradient(180deg, #f18c36, #d65310);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.34) inset, 0 2px 3px rgba(70,27,4,0.24);
+      font-size: 9px;
+    }
+
+    .cargo-scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 17px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transform: translateX(-50%);
+      color: #626a6c;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: calc(1 - var(--cargo-progress, 0) * 5);
+    }
+
+    .cargo-scroll-cue i {
+      width: 18px;
+      height: 28px;
+      border: 1px solid #8d908b;
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .cargo-scroll-cue i::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      width: 3px;
+      height: 7px;
+      border-radius: 99px;
+      transform: translateX(-50%);
+      background: #e76619;
+      animation: cargoScrollDot 1.35s ease-in-out infinite;
+    }
+
+    @keyframes cargoScrollDot {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.38; }
+      50% { transform: translate(-50%, 8px); opacity: 1; }
+    }
+
+    @media (max-width: 900px) {
+      .cargo-story { height: 460vh; }
+      .cargo-copy { left: 24px; top: 32px; width: min(520px, calc(100% - 48px)); }
+      .cargo-copy h2 { max-width: 600px; font-size: clamp(36px, 7vw, 54px); }
+      .cargo-copy p { display: none; }
+      .cargo-crane { left: 0; transform: scale(0.84); transform-origin: left bottom; }
+      .cargo-target { left: 45%; }
+      .cargo-module { right: 4%; }
+      .system-handoff { grid-template-columns: 48px 1fr; }
+      .handoff-specs { grid-column: 2; grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .cargo-sticky { top: 64px; height: calc(100svh - 64px); min-height: 610px; }
+      .cargo-copy { left: 18px; top: 24px; width: calc(100% - 36px); }
+      .cargo-copy h2 { max-width: 360px; font-size: 35px; }
+      .cargo-kicker { margin-bottom: 9px; }
+      .yard-label { top: 148px; right: 14px; }
+      .yard-label span { display: none; }
+      .cargo-crane { left: -44px; bottom: calc(8% + 16px); transform: scale(0.58); }
+      .cargo-target { left: 40%; bottom: calc(8% + 22px); width: 118px; height: 222px; }
+      .cargo-module { width: 112px; height: 50px; right: 3%; padding: 10px 8px 7px 32px; }
+      .cargo-module strong { font-size: 11px; }
+      .cargo-module small { display: none; }
+      .cargo-module .module-index { left: 14px; top: 12px; }
+      .cargo-module i { right: 13px; top: 11px; width: 6px; height: 6px; }
+      .module-api { bottom: calc(8% + 170px); }
+      .module-data { bottom: calc(8% + 120px); }
+      .module-context { bottom: calc(8% + 70px); }
+      .module-guardrails { bottom: calc(8% + 20px); }
+      .cargo-readout { left: 14px; bottom: 15px; min-width: 168px; padding: 8px 10px; }
+      .cargo-progress { right: 14px; left: auto; bottom: 20px; width: 120px; transform: none; }
+      .interior-rack { width: 86vw; height: 62vh; gap: 6px; padding: 16px; }
+      .interior-strip { font-size: 7px; padding: 10px 2px; }
+      .interior-copy { left: 20px; bottom: 36px; }
+      .interior-copy strong { font-size: 42px; }
+      .system-handoff { grid-template-columns: 28px 1fr; gap: 16px; padding: 30px 20px; }
+      .system-handoff h3 { font-size: 45px; }
+      .handoff-specs { grid-column: 1 / -1; grid-template-columns: 1fr; }
+      .handoff-specs span { padding: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cargo-story { height: auto; }
+      .cargo-sticky { position: relative; top: auto; height: 780px; }
+      .cargo-scroll-cue { display: none; }
+      .system-interior,
+      .system-handoff { display: none; }
+    }
   </style>
 </head>
 
@@ -2574,41 +3313,87 @@
       </aside>
     </section>
 
-    <section class="assembly-story" id="assembly" aria-labelledby="assembly-title">
-      <div class="assembly-sticky">
-        <div class="assembly-layout">
-          <div class="assembly-copy">
-            <div class="assembly-eyebrow">Live architecture sequence</div>
-            <h2 id="assembly-title">From raw signal to <span>production intelligence.</span></h2>
-            <p class="assembly-intro">Scroll to watch each backend layer dock into a governed AI system—from request validation to grounded response.</p>
-            <ol class="assembly-phases" aria-label="AI system assembly phases">
-              <li class="assembly-phase"><b>01</b><span>Ingest request</span></li>
-              <li class="assembly-phase"><b>02</b><span>Ground context</span></li>
-              <li class="assembly-phase"><b>03</b><span>Apply controls</span></li>
-              <li class="assembly-phase"><b>04</b><span>Ship answer</span></li>
-            </ol>
+    <section class="assembly-story cargo-story" id="assembly" aria-labelledby="assembly-title">
+      <div class="assembly-sticky cargo-sticky">
+        <div class="cargo-scene">
+          <div class="cargo-copy">
+            <div class="cargo-kicker">Architecture in motion</div>
+            <h2 id="assembly-title">Every reliable AI system is <span>assembled in layers.</span></h2>
+            <p>Scroll to watch four production modules become one governed intelligence platform.</p>
           </div>
 
-          <div class="assembly-machine" role="img" aria-label="Animated AI architecture assembly showing API, data, context, and guardrail modules connecting to an AI core">
-            <div class="assembly-machine-bar">
-              <span>Prakash Systems Lab</span>
-              <span>AI Assembly Bay 01</span>
+          <div class="cargo-yard" role="img" aria-label="A crane lifts API, data, context, and guardrail modules and stacks them into a production AI system">
+            <div class="yard-label"><span>Prakash Systems Yard</span><b>Bay 01 · Live</b></div>
+            <div class="cargo-ground"></div>
+
+            <div class="cargo-crane" aria-hidden="true">
+              <div class="crane-wheel crane-wheel-a"></div>
+              <div class="crane-wheel crane-wheel-b"></div>
+              <div class="crane-body"><span>PS</span></div>
+              <div class="crane-cabin"></div>
+              <div class="crane-boom"><div class="crane-boom-line"></div></div>
             </div>
-            <div class="assembly-gantry"><div class="assembly-claw"></div></div>
-            <div class="assembly-rail"></div>
-            <div class="assembly-core">
-              <div class="assembly-core-ring"></div>
-              <div class="assembly-core-label">RAG Orchestrator</div>
+            <div class="crane-spreader" aria-hidden="true"></div>
+
+            <div class="cargo-target" aria-hidden="true">
+              <span class="target-corner target-corner-a"></span>
+              <span class="target-corner target-corner-b"></span>
+              <span class="target-corner target-corner-c"></span>
+              <span class="target-corner target-corner-d"></span>
+              <small>Production rack</small>
             </div>
-            <div class="assembly-module" data-module="api"><strong>API</strong><small>Validate + route</small></div>
-            <div class="assembly-module" data-module="data"><strong>Data</strong><small>Clean + retrieve</small></div>
-            <div class="assembly-module" data-module="context"><strong>Context</strong><small>Ground + cite</small></div>
-            <div class="assembly-module" data-module="guardrails"><strong>Guardrails</strong><small>Evaluate + protect</small></div>
-            <div class="assembly-progress" aria-hidden="true"></div>
-            <div class="assembly-status" aria-live="polite">Awaiting modules</div>
+
+            <div class="cargo-module module-api" data-module="api">
+              <span class="module-index">01</span><strong>API</strong><small>Validate + route</small><i></i>
+            </div>
+            <div class="cargo-module module-data" data-module="data">
+              <span class="module-index">02</span><strong>Data</strong><small>Clean + retrieve</small><i></i>
+            </div>
+            <div class="cargo-module module-context" data-module="context">
+              <span class="module-index">03</span><strong>Context</strong><small>Ground + cite</small><i></i>
+            </div>
+            <div class="cargo-module module-guardrails" data-module="guardrails">
+              <span class="module-index">04</span><strong>Guardrails</strong><small>Evaluate + protect</small><i></i>
+            </div>
+
+            <div class="cargo-readout" aria-live="polite">
+              <span>Assembly status</span><strong>Preparing lift</strong>
+            </div>
+            <div class="cargo-progress" aria-hidden="true"><i></i></div>
           </div>
         </div>
-        <div class="assembly-scroll-cue" aria-hidden="true"><i></i><span>Scroll to assemble</span></div>
+
+        <div class="system-interior" aria-hidden="true">
+          <div class="interior-vignette"></div>
+          <div class="interior-rack">
+            <span class="interior-strip strip-api">API</span>
+            <span class="interior-strip strip-data">Data</span>
+            <span class="interior-strip strip-context">Context</span>
+            <span class="interior-strip strip-guardrails">Guardrails</span>
+          </div>
+          <div class="interior-pulse pulse-a"></div>
+          <div class="interior-pulse pulse-b"></div>
+          <div class="interior-pulse pulse-c"></div>
+          <div class="interior-copy">
+            <span>All layers connected</span>
+            <strong>Production intelligence.<br>Online.</strong>
+          </div>
+        </div>
+
+        <div class="system-handoff">
+          <div class="handoff-code">PS / AI-01</div>
+          <div>
+            <span class="handoff-kicker">Built for real workflows</span>
+            <h3>Grounded answers.<br>Observable systems.<br>Clean Python.</h3>
+          </div>
+          <div class="handoff-specs">
+            <span><b>01</b>Validated inputs</span>
+            <span><b>02</b>Retrieved evidence</span>
+            <span><b>03</b>Governed output</span>
+          </div>
+        </div>
+
+        <div class="cargo-scroll-cue" aria-hidden="true"><i></i><span>Scroll to build</span></div>
       </div>
     </section>
 
@@ -2960,12 +3745,17 @@
     const heroVisual = document.querySelector(".hero-visual");
     const assemblyStory = document.querySelector(".assembly-story");
     const assemblySticky = document.querySelector(".assembly-sticky");
-    const assemblyMachine = document.querySelector(".assembly-machine");
-    const assemblyCore = document.querySelector(".assembly-core");
-    const assemblyClaw = document.querySelector(".assembly-claw");
-    const assemblyStatus = document.querySelector(".assembly-status");
-    const assemblyModules = [...document.querySelectorAll(".assembly-module")];
-    const assemblyPhases = [...document.querySelectorAll(".assembly-phase")];
+    const cargoScene = document.querySelector(".cargo-scene");
+    const cargoYard = document.querySelector(".cargo-yard");
+    const cargoCopy = document.querySelector(".cargo-copy");
+    const cargoCrane = document.querySelector(".cargo-crane");
+    const craneBoom = document.querySelector(".crane-boom");
+    const craneSpreader = document.querySelector(".crane-spreader");
+    const cargoTarget = document.querySelector(".cargo-target");
+    const cargoReadout = document.querySelector(".cargo-readout strong");
+    const cargoModules = [...document.querySelectorAll(".cargo-module")];
+    const systemInterior = document.querySelector(".system-interior");
+    const systemHandoff = document.querySelector(".system-handoff");
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const transitionLayer = document.getElementById("transitionLayer");
     const terminalBox = document.getElementById("terminalBox");
@@ -3178,100 +3968,188 @@
 
     const clamp = (value, min = 0, max = 1) => Math.min(Math.max(value, min), max);
     const easeOutCubic = (value) => 1 - Math.pow(1 - value, 3);
-    const moduleWindows = [
-      { start: 0.04, end: 0.25, rotation: 5 },
-      { start: 0.23, end: 0.45, rotation: -4 },
-      { start: 0.42, end: 0.64, rotation: 4 },
-      { start: 0.61, end: 0.83, rotation: -5 }
+    const easeInOut = (value) => value < 0.5
+      ? 4 * value * value * value
+      : 1 - Math.pow(-2 * value + 2, 3) / 2;
+    const lerp = (start, end, amount) => start + (end - start) * amount;
+    const cargoWindows = [
+      { start: 0.015, end: 0.135 },
+      { start: 0.145, end: 0.265 },
+      { start: 0.275, end: 0.395 },
+      { start: 0.405, end: 0.525 }
     ];
-    const assemblyMessages = [
-      "Awaiting modules",
-      "API route locked",
-      "Data layer indexed",
-      "Context grounded",
-      "Guardrails armed",
-      "System online"
+    const cargoMessages = [
+      "Preparing lift",
+      "API module in transit",
+      "Data layer in transit",
+      "Context module in transit",
+      "Guardrails in transit",
+      "Production rack locked",
+      "Entering system",
+      "Production intelligence online"
     ];
-    let assemblyMessageIndex = -1;
+    let cargoMessage = "";
     let assemblyTicking = false;
 
+    const modulePath = (source, target, amount, liftHeight) => {
+      if (amount <= 0.22) {
+        const lift = easeOutCubic(amount / 0.22);
+        return { x: source.x, y: lerp(source.y, source.y - liftHeight, lift) };
+      }
+
+      if (amount <= 0.72) {
+        const travel = easeInOut((amount - 0.22) / 0.5);
+        return {
+          x: lerp(source.x, target.x, travel),
+          y: source.y - liftHeight - Math.sin(travel * Math.PI) * 12
+        };
+      }
+
+      const lower = easeInOut((amount - 0.72) / 0.28);
+      return { x: target.x, y: lerp(source.y - liftHeight, target.y, lower) };
+    };
+
+    const setCargoMessage = (message) => {
+      if (!cargoReadout || cargoMessage === message) return;
+      cargoReadout.textContent = message;
+      cargoMessage = message;
+    };
+
     const updateAssembly = () => {
-      if (!assemblyStory || !assemblySticky || !assemblyMachine) return;
+      if (!assemblyStory || !assemblySticky || !cargoScene || !cargoYard) return;
 
-      const rect = assemblyStory.getBoundingClientRect();
-      const stickyOffset = window.innerWidth <= 560 ? 64 : 68;
+      const storyRect = assemblyStory.getBoundingClientRect();
+      const stickyOffset = window.innerWidth <= 600 ? 64 : 68;
       const scrollRange = Math.max(assemblyStory.offsetHeight - assemblySticky.offsetHeight, 1);
-      const rawProgress = prefersReducedMotion ? 1 : (stickyOffset - rect.top) / scrollRange;
-      const progress = clamp(rawProgress);
-      const machineWidth = assemblyMachine.clientWidth;
-      const compact = machineWidth < 520;
-      const startOffsets = compact
-        ? [
-            { x: machineWidth * 0.62, y: 150 },
-            { x: machineWidth * 0.62, y: -42 },
-            { x: 0, y: 150 },
-            { x: 0, y: -42 }
-          ]
-        : [
-            { x: machineWidth * 0.68, y: 200 },
-            { x: machineWidth * 0.68, y: -58 },
-            { x: 0, y: 200 },
-            { x: 0, y: -58 }
-          ];
+      const calculated = (stickyOffset - storyRect.top) / scrollRange;
+      const progress = prefersReducedMotion ? 0.535 : clamp(calculated);
+      const yardWidth = cargoYard.clientWidth;
+      const yardHeight = cargoYard.clientHeight;
+      const compact = yardWidth < 600;
+      const moduleWidth = compact ? 112 : 198;
+      const moduleHeight = compact ? 50 : 70;
+      const groundY = yardHeight * 0.92;
+      const sourceX = yardWidth - moduleWidth - (compact ? 12 : yardWidth * 0.07);
+      const targetX = yardWidth * (compact ? 0.4 : 0.48) - moduleWidth / 2;
+      const liftHeight = compact ? 104 : Math.min(184, yardHeight * 0.3);
+      const sourceGap = compact ? 0 : 0;
+      const targetGap = compact ? 3 : 5;
 
-      assemblyStory.style.setProperty("--assembly-progress", progress.toFixed(4));
-      assemblyCore?.style.setProperty("--core-online", clamp((progress - 0.7) / 0.18).toFixed(3));
+      assemblyStory.style.setProperty("--cargo-progress", progress.toFixed(4));
+      cargoScene.style.transformOrigin = `${((targetX + moduleWidth / 2) / yardWidth) * 100}% ${((groundY - moduleHeight * 2) / yardHeight) * 100}%`;
 
-      assemblyModules.forEach((module, index) => {
-        const windowRange = moduleWindows[index];
-        const localProgress = easeOutCubic(clamp((progress - windowRange.start) / (windowRange.end - windowRange.start)));
-        const remaining = 1 - localProgress;
-        const offset = startOffsets[index];
-        const x = offset.x * remaining;
-        const y = offset.y * remaining;
-        const rotation = windowRange.rotation * remaining;
-        const lift = Math.sin(localProgress * Math.PI) * -28;
+      let activeModuleIndex = 0;
+      let activePosition = { x: sourceX, y: groundY - moduleHeight * 4 };
+      let activeLocalProgress = 0;
 
-        module.style.transform = `translate3d(${x.toFixed(1)}px, ${(y + lift).toFixed(1)}px, 0) rotate(${rotation.toFixed(2)}deg)`;
-        module.style.opacity = String(0.58 + localProgress * 0.42);
-        module.style.zIndex = String(7 - index);
-        module.classList.toggle("is-active", localProgress > 0 && localProgress < 0.98);
-        module.classList.toggle("is-docked", localProgress >= 0.98);
+      cargoModules.forEach((module, index) => {
+        const timing = cargoWindows[index];
+        const localProgress = clamp((progress - timing.start) / (timing.end - timing.start));
+        const source = {
+          x: sourceX,
+          y: groundY - (4 - index) * moduleHeight - (3 - index) * sourceGap
+        };
+        const target = {
+          x: targetX,
+          y: groundY - (4 - index) * moduleHeight - (3 - index) * targetGap
+        };
+        const position = modulePath(source, target, localProgress, liftHeight);
+        const sway = Math.sin(localProgress * Math.PI * 2) * (1 - localProgress) * 2.4;
+
+        module.style.left = `${position.x.toFixed(1)}px`;
+        module.style.top = `${position.y.toFixed(1)}px`;
+        module.style.right = "auto";
+        module.style.bottom = "auto";
+        module.style.transform = `rotate(${sway.toFixed(2)}deg)`;
+        module.style.zIndex = String(18 - index);
+        module.classList.toggle("is-lifting", localProgress > 0 && localProgress < 1);
+        module.classList.toggle("is-stacked", localProgress >= 1);
+
+        if (localProgress > 0 && localProgress < 1) {
+          activeModuleIndex = index;
+          activePosition = position;
+          activeLocalProgress = localProgress;
+        } else if (progress >= timing.end) {
+          activeModuleIndex = Math.min(index + 1, 3);
+        }
       });
 
-      const activeIndex = Math.min(3, Math.floor(clamp(progress / 0.83) * 4));
-      const activeWindow = moduleWindows[activeIndex];
-      const activeProgress = clamp((progress - activeWindow.start) / (activeWindow.end - activeWindow.start));
-      const clawTargets = compact ? [9, 9, 66, 66] : [10, 10, 72, 72];
-      const clawStart = compact ? 66 : 76;
-      const clawPosition = clawStart + (clawTargets[activeIndex] - clawStart) * easeOutCubic(activeProgress);
-      const clawDrop = 102 + Math.sin(activeProgress * Math.PI) * 82;
-
-      if (assemblyClaw) {
-        assemblyClaw.style.left = `${clawPosition.toFixed(2)}%`;
-        assemblyClaw.style.height = `${clawDrop.toFixed(1)}px`;
+      const currentTiming = cargoWindows[activeModuleIndex];
+      const currentLocal = clamp((progress - currentTiming.start) / (currentTiming.end - currentTiming.start));
+      if (!(currentLocal > 0 && currentLocal < 1)) {
+        const source = {
+          x: sourceX,
+          y: groundY - (4 - activeModuleIndex) * moduleHeight
+        };
+        const target = {
+          x: targetX,
+          y: groundY - (4 - activeModuleIndex) * moduleHeight - (3 - activeModuleIndex) * targetGap
+        };
+        activePosition = modulePath(source, target, currentLocal, liftHeight);
+        activeLocalProgress = currentLocal;
       }
 
-      assemblyPhases.forEach((phase, index) => {
-        const threshold = moduleWindows[index].end;
-        const active = progress >= moduleWindows[index].start && progress < threshold;
-        phase.classList.toggle("is-active", active);
-        phase.classList.toggle("is-complete", progress >= threshold);
-      });
-
-      let messageIndex = 0;
-      if (progress >= 0.86) messageIndex = 5;
-      else if (progress >= 0.66) messageIndex = 4;
-      else if (progress >= 0.48) messageIndex = 3;
-      else if (progress >= 0.3) messageIndex = 2;
-      else if (progress >= 0.1) messageIndex = 1;
-
-      if (assemblyStatus && messageIndex !== assemblyMessageIndex) {
-        assemblyStatus.textContent = assemblyMessages[messageIndex];
-        assemblyMessageIndex = messageIndex;
+      if (craneSpreader) {
+        craneSpreader.style.left = `${(activePosition.x + moduleWidth / 2).toFixed(1)}px`;
+        craneSpreader.style.top = `${Math.max(activePosition.y - 22, 70).toFixed(1)}px`;
+        craneSpreader.style.width = `${moduleWidth.toFixed(1)}px`;
+        craneSpreader.style.opacity = progress < 0.54 ? "1" : String(1 - clamp((progress - 0.525) / 0.025));
       }
 
-      assemblyMachine.classList.toggle("is-online", progress >= 0.86);
+      if (cargoCrane && craneBoom && craneSpreader) {
+        const craneRect = cargoCrane.getBoundingClientRect();
+        const yardRect = cargoYard.getBoundingClientRect();
+        const scale = Math.max(craneRect.width / 400, 0.01);
+        const pivotX = craneRect.left - yardRect.left + 148 * scale;
+        const pivotY = craneRect.bottom - yardRect.top - 112 * scale;
+        const hookX = activePosition.x + moduleWidth / 2;
+        const hookY = Math.max(activePosition.y - 12, 64);
+        const dx = hookX - pivotX;
+        const dy = hookY - pivotY;
+        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+        const boomLength = clamp(Math.hypot(dx, dy) / scale, 210, 520);
+        craneBoom.style.width = `${boomLength.toFixed(1)}px`;
+        craneBoom.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+        cargoCrane.style.opacity = progress < 0.56 ? "1" : String(1 - clamp((progress - 0.54) / 0.04));
+      }
+
+      const zoom = easeInOut(clamp((progress - 0.545) / 0.145));
+      const interiorIn = easeInOut(clamp((progress - 0.655) / 0.08));
+      const interiorEnergy = easeOutCubic(clamp((progress - 0.7) / 0.16));
+      const interiorCopy = easeOutCubic(clamp((progress - 0.77) / 0.09));
+      const handoff = easeInOut(clamp((progress - 0.89) / 0.1));
+
+      cargoScene.style.transform = `scale(${(1 + zoom * 4.8).toFixed(3)})`;
+      cargoScene.style.opacity = String(1 - clamp((progress - 0.655) / 0.06));
+      cargoScene.style.filter = `saturate(${(1 - zoom * 0.32).toFixed(2)})`;
+      if (cargoCopy) {
+        cargoCopy.style.opacity = String(1 - clamp((progress - 0.04) / 0.13));
+        cargoCopy.style.transform = `translateY(${(-34 * clamp((progress - 0.04) / 0.13)).toFixed(1)}px)`;
+      }
+
+      if (systemInterior) {
+        systemInterior.style.opacity = String(interiorIn * (1 - handoff));
+        systemInterior.style.transform = `scale(${(1.06 - interiorIn * 0.06 + handoff * 0.05).toFixed(3)})`;
+        systemInterior.style.setProperty("--interior-scale", (0.78 + interiorEnergy * 0.22).toFixed(3));
+        systemInterior.style.setProperty("--interior-energy", interiorEnergy.toFixed(3));
+        systemInterior.style.setProperty("--interior-copy", interiorCopy.toFixed(3));
+        systemInterior.style.setProperty("--pulse-y", `${((interiorEnergy * 240) - 100).toFixed(1)}px`);
+      }
+
+      if (systemHandoff) {
+        systemHandoff.style.opacity = String(handoff);
+        systemHandoff.style.transform = `translateY(${((1 - handoff) * 8).toFixed(2)}%)`;
+      }
+
+      if (progress >= 0.89) setCargoMessage(cargoMessages[7]);
+      else if (progress >= 0.655) setCargoMessage(cargoMessages[6]);
+      else if (progress >= 0.525) setCargoMessage(cargoMessages[5]);
+      else if (progress >= cargoWindows[3].start) setCargoMessage(cargoMessages[4]);
+      else if (progress >= cargoWindows[2].start) setCargoMessage(cargoMessages[3]);
+      else if (progress >= cargoWindows[1].start) setCargoMessage(cargoMessages[2]);
+      else if (progress >= cargoWindows[0].start) setCargoMessage(cargoMessages[1]);
+      else setCargoMessage(cargoMessages[0]);
+
       assemblyTicking = false;
     };
 
