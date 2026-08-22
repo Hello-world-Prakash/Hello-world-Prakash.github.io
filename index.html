@@ -20,6 +20,20 @@
   <meta name="twitter:image" content="https://prakash9121.github.io/assets/prakash-reddy-social-preview.png">
   <title>Prakash Reddy — Python & Generative AI Engineer</title>
   <style>
+    @font-face {
+      font-family: "Inter Local";
+      src: url("assets/fonts/inter-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Roboto Condensed Local";
+      src: url("assets/fonts/roboto-condensed-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 900;
+      font-display: swap;
+    }
     :root {
       color-scheme: light;
       --background: #f2f1ed;
@@ -33,8 +47,8 @@
       --page: clamp(1.2rem, 3.1vw, 3.75rem);
       --gap: clamp(.7rem, 1.5vw, 1.5rem);
       --ease-cinematic: cubic-bezier(.76, 0, .24, 1);
-      --display: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
-      --sans: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --display: "Roboto Condensed Local", "Arial Narrow", "Avenir Next Condensed", Arial, sans-serif;
+      --sans: "Inter Local", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
       --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
       --scroll-progress: 0;
     }
@@ -124,7 +138,8 @@
     .project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-top: clamp(5rem, 10vw, 10rem); }
     .project-no { grid-column: 1; padding-top: .4rem; }
     .project-main { grid-column: 3 / -1; }
-    .project-title { max-width: 10ch; font-size: clamp(3.1rem, 7.3vw, 8.5rem); line-height: .84; }
+    .project-title { max-width: 15ch; font-size: clamp(3.1rem, 7.3vw, 8.5rem); line-height: .84; }
+    .project:nth-of-type(5) .project-title { font-size: clamp(2.7rem, 6vw, 7rem); }
     .project-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--gap); align-items: start; margin-top: clamp(2.25rem, 5vw, 5.5rem); padding-top: 1rem; border-top: 1px solid var(--border-light); }
     .project-visual-wrap { grid-column: 1 / span 6; position: sticky; top: 13vh; }
     .project-copy { grid-column: 8 / -1; }
@@ -150,7 +165,7 @@
     .interface-sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
     .interface-sources span { padding-top: .6rem; border-top: 1px solid var(--border-dark); font: 500 .55rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
 
-    .metric-visual { display: grid; grid-template-rows: auto 1fr auto; padding: clamp(1.2rem, 3vw, 3rem); min-height: inherit; background: var(--accent); color: var(--foreground); }
+    .metric-visual { display: grid; grid-template-rows: auto 1fr auto auto; padding: clamp(1.2rem, 3vw, 3rem); min-height: inherit; background: var(--accent); color: var(--foreground); }
     .metric-top { display: flex; justify-content: space-between; padding-bottom: .7rem; border-bottom: 1px solid rgba(0,0,0,.35); font: 600 .6rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
     .metric-value { align-self: center; font-family: var(--display); font-size: clamp(9rem, 27vw, 28rem); font-weight: 900; line-height: .67; letter-spacing: -.09em; white-space: nowrap; }
     .metric-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-top: .8rem; border-top: 1px solid rgba(0,0,0,.35); font: 600 .6rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
@@ -263,6 +278,219 @@
     .cursor.is-active { width: 62px; height: 62px; mix-blend-mode: normal; }
     .cursor.is-active span { opacity: 1; }
 
+    .object-stages {
+      position: absolute;
+      inset: auto 0 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: .5rem;
+    }
+    .object-stage {
+      position: relative;
+      padding-top: .58rem;
+      color: var(--muted);
+      font: 500 .5rem/1 var(--mono);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      transition: color .35s var(--ease-cinematic);
+    }
+    .object-stage::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      width: 5px;
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      border: 1px solid var(--foreground);
+      background: var(--background);
+      transition: background .35s var(--ease-cinematic), transform .35s var(--ease-cinematic);
+    }
+    .object-stage.is-active { color: var(--text); }
+    .object-stage.is-active::before { background: var(--accent); transform: translateX(-50%) scale(1.45); }
+
+    .project-type {
+      margin: 0 0 1.2rem;
+      color: var(--muted);
+      font: 600 .62rem/1.35 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .project-facts {
+      margin: clamp(2rem, 4vw, 4rem) 0 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .project-facts div {
+      display: grid;
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: 1rem;
+      padding: .8rem 0;
+      border-top: 1px solid var(--border-light);
+    }
+    .project-facts dt {
+      font: 600 .56rem/1.5 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+    .project-facts dd {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(.78rem, .9vw, .92rem);
+      line-height: 1.5;
+    }
+    .project-no {
+      font-size: clamp(.7rem, 1vw, .92rem);
+      color: var(--muted);
+    }
+    .project:nth-of-type(1) .project-no,
+    .project:nth-of-type(1) .project-title { color: var(--text); }
+    .project-visual::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      border: 1px solid rgba(0,0,0,.08);
+      pointer-events: none;
+    }
+    .rag-visual { position: relative; min-height: inherit; }
+    .rag-visual picture, .rag-visual img { width: 100%; height: 100%; min-height: inherit; }
+    .rag-pipeline {
+      position: absolute;
+      z-index: 2;
+      inset: auto 0 0;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: var(--foreground);
+      color: var(--inverse);
+    }
+    .rag-pipeline span,
+    .data-flow span,
+    .cloud-flow span {
+      position: relative;
+      min-width: 0;
+      padding: clamp(.8rem, 1.4vw, 1.35rem) .55rem;
+      border-right: 1px solid var(--border-dark);
+      font: 600 .52rem/1.25 var(--mono);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: .055em;
+    }
+    .rag-pipeline span:not(:last-child)::after,
+    .data-flow span:not(:last-child)::after,
+    .cloud-flow span:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      right: -.35rem;
+      transform: translateY(-50%);
+      color: var(--accent);
+    }
+    .rag-pipeline span:last-child,
+    .data-flow span:last-child,
+    .cloud-flow span:last-child { border-right: 0; }
+    .policy-chain {
+      position: absolute;
+      right: clamp(1rem, 2vw, 2rem);
+      bottom: clamp(1rem, 2vw, 2rem);
+      display: flex;
+      gap: .5rem;
+      font: 600 .5rem/1 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .policy-chain span { padding: .45rem .55rem; border: 1px solid var(--border-dark); }
+    .policy-chain b { align-self: center; color: var(--accent); }
+    .data-flow, .cloud-flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid rgba(0,0,0,.35);
+    }
+    .metric-bottom { padding-bottom: .8rem; }
+    .data-flow span { border-color: rgba(0,0,0,.35); }
+    .data-flow span:not(:last-child)::after { color: var(--foreground); }
+    .modules-visual { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .module-cell strong { writing-mode: vertical-rl; transform: rotate(180deg); }
+    .cloud-flow {
+      position: absolute;
+      inset: auto 0 0;
+      background: var(--foreground);
+      border-color: var(--border-dark);
+    }
+    .cloud-flow span { border-color: var(--border-dark); }
+
+    .story { height: 330vh; }
+    .story-module.action { border-color: var(--accent); }
+    .story-module[data-node] { transform: translate(calc(-50% + var(--module-x, 0px)), calc(-50% + var(--module-y, 0px))) scale(var(--module-scale, .2)); }
+    .story-final {
+      align-content: center;
+      padding: var(--page);
+      background: var(--background);
+      color: var(--foreground);
+    }
+    .story-final-inner { width: 100%; }
+    .story-final-kicker {
+      display: flex;
+      justify-content: space-between;
+      margin: 0 0 clamp(2rem, 5vw, 5rem);
+      padding-top: .8rem;
+      border-top: 1px solid var(--border-light);
+      font: 600 .62rem/1 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .story-final h2 { font-size: clamp(4.5rem, 13vw, 15rem); text-align: left; }
+    .story-final h2 .indent { display: block; padding-left: 15vw; }
+    .story-final-note {
+      width: min(28rem, 44vw);
+      margin: clamp(2rem, 5vw, 5rem) 0 0 auto;
+      font-size: clamp(.85rem, 1vw, 1rem);
+    }
+
+    .timeline-company small {
+      display: block;
+      margin-bottom: .55rem;
+      color: rgba(245,245,241,.48);
+      font: 600 .55rem/1 var(--mono);
+      letter-spacing: .08em;
+    }
+    .timeline-client {
+      display: block;
+      margin-top: 1.2rem;
+      color: rgba(245,245,241,.72);
+      font-family: var(--sans);
+      font-size: clamp(.8rem, 1vw, 1rem);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .timeline-client small { display: inline; margin: 0 .5rem 0 0; }
+
+    .certifications { background: #e9e8e3; }
+    .certifications .section-head { padding-top: clamp(5rem, 8vw, 9rem); }
+    .certifications .section-title {
+      grid-column: 3 / -1;
+      max-width: 8ch;
+      margin-top: clamp(2.5rem, 5vw, 5rem);
+      font-size: clamp(3.2rem, 7.2vw, 8rem);
+      line-height: .84;
+    }
+    .certifications .section-title .indent { padding-left: 0; }
+    .cert-list { margin-top: clamp(2.5rem, 5vw, 5rem); }
+    .cert-row { padding: clamp(.85rem, 1.3vw, 1.3rem) 0; }
+    .cert-name { font-size: clamp(1.15rem, 2vw, 2.25rem); letter-spacing: -.025em; }
+    .cert-row .text-link { font-size: .58rem; }
+
+    .contact-socials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+      margin-top: 1.5rem;
+    }
+    .contact-socials .contact-link { font-size: clamp(1.05rem, 1.6vw, 1.75rem); }
+
     @media (max-width: 1100px) {
       .project-main, .project:nth-of-type(even) .project-main { grid-column: 2 / -1; }
       .section-head .section-intro { grid-column: 8 / -1; }
@@ -293,6 +521,7 @@
       .hero-title .line-3 { padding-left: 7vw; }
       .hero-bottom { row-gap: 1.4rem; }
       .hero-object-track { grid-column: 1 / -1; }
+      .object-stage { font-size: .44rem; letter-spacing: .035em; }
       .hero-copy { grid-column: 1 / span 8; }
       .hero-cta { grid-column: 9 / -1; }
       .statement { min-height: 100svh; padding-block: 9rem; }
@@ -311,19 +540,34 @@
       .project-grid { display: block; }
       .project-visual-wrap, .project:nth-of-type(even) .project-visual-wrap { position: relative; top: auto; margin-bottom: 2rem; }
       .project-visual { min-height: min(112vw, 34rem); }
+      .project-facts div { grid-template-columns: 4rem minmax(0, 1fr); }
+      .rag-pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .rag-pipeline span:nth-child(-n+3) { border-bottom: 1px solid var(--border-dark); }
+      .rag-pipeline span:nth-child(3) { border-right: 0; }
       .interface-number { font-size: 4.5rem; }
       .interface-sources { grid-template-columns: 1fr; }
       .interface-sources span:nth-child(n+2) { display: none; }
+      .policy-chain { left: 1rem; right: 1rem; justify-content: flex-end; flex-wrap: wrap; }
       .metric-value { font-size: 38vw; }
-      .modules-visual { grid-template-columns: 1fr 1fr; }
-      .module-cell { min-height: 50%; border-bottom: 1px solid var(--border-light); }
-      .module-cell:nth-child(2) { border-right: 0; }
+      .data-flow span, .cloud-flow span { padding-inline: .2rem; font-size: .43rem; }
+      .modules-visual { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .module-cell { min-height: 100%; padding: .7rem; border-bottom: 0; }
+      .module-cell strong { font-size: clamp(.85rem, 4.4vw, 1.35rem); }
+      .module-cell:nth-child(2) { border-right: 1px solid var(--border-light); }
       .story { height: auto; min-height: 100svh; }
       .story-sticky { position: relative; height: auto; min-height: 100svh; padding-top: 6rem; }
       .story-status { grid-column: 8 / -1; }
-      .story-field { position: relative; inset: auto; height: 56svh; margin-top: 4rem; }
+      .story-status { font-size: 0; }
+      .story-status::after { content: "System map / static view"; font: 500 .52rem/1.35 var(--mono); letter-spacing: .08em; }
+      .story-field { position: relative; inset: auto; height: 62svh; margin-top: 4rem; }
       .story-machine { left: 12%; transform: translate(0,-50%) scale(.85); }
-      .story-module { left: 70%; opacity: 1; --split-x: 3.4rem; --split-y: 3.4rem; --module-scale: .62; }
+      .story-module { left: 70%; opacity: 1; --module-scale: .54; }
+      .story-module.data { --module-x: -4.8rem; --module-y: 0rem; }
+      .story-module.api { --module-x: -2.4rem; --module-y: -4rem; }
+      .story-module.context { --module-x: 2.4rem; --module-y: -4rem; }
+      .story-module.model { --module-x: 4.8rem; --module-y: 0rem; }
+      .story-module.control { --module-x: 2.4rem; --module-y: 4rem; }
+      .story-module.action { --module-x: -2.4rem; --module-y: 4rem; }
       .story-connector { left: 70%; --connector-size: 6rem; --connector-opacity: 1; }
       .phase-label:not(:last-child) { display: none; }
       .phase-label:last-child { opacity: 1; transform: none; }
@@ -344,6 +588,7 @@
       .about-lead { grid-column: 1 / -1; }
       .about-focus { grid-column: 3 / -1; }
       .cert-row { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 1rem; }
+      .certifications .section-title { grid-column: 1 / -1; max-width: 9ch; font-size: clamp(2.9rem, 13vw, 5.2rem); }
       .cert-date { grid-column: 1 / span 2; }
       .cert-name { grid-column: 1 / -1; }
       .cert-row .text-link { grid-column: 4 / -1; justify-self: end; }
@@ -351,6 +596,7 @@
       .contact-title { font-size: clamp(4rem, 18vw, 7.4rem); margin-top: 4rem; }
       .contact-title .indent { padding-left: 0; }
       .contact-links { grid-column: 1 / -1; }
+      .contact-socials { grid-template-columns: 1fr 1fr; }
       .footer-line { row-gap: .8rem; }
       .footer-line .footer-meta:first-child { grid-column: 1 / span 7; }
       .footer-line .footer-meta:nth-child(2) { grid-column: 8 / -1; text-align: right; }
@@ -360,7 +606,12 @@
       .hero-title { font-size: 16.8vw; }
       .hero-title .line-3 { padding-left: 2vw; }
       .hero-cta .label { display: none; }
-      .story-module { --split-x: 2.6rem; --split-y: 2.6rem; }
+      .story-module.data { --module-x: -3.9rem; }
+      .story-module.api { --module-x: -2rem; --module-y: -3.4rem; }
+      .story-module.context { --module-x: 2rem; --module-y: -3.4rem; }
+      .story-module.model { --module-x: 3.9rem; }
+      .story-module.control { --module-x: 2rem; --module-y: 3.4rem; }
+      .story-module.action { --module-x: -2rem; --module-y: 3.4rem; }
       .story-connector { --connector-size: 4.8rem; }
       .contact-link, .copy-row { font-size: 1.08rem; }
     }
@@ -379,7 +630,15 @@
       .story-sticky { position: relative; height: auto; min-height: 100svh; }
       .story-field { position: relative; inset: auto; height: 56svh; margin-top: 4rem; }
       .story-machine { transform: translate(0,-50%) !important; }
-      .story-module { opacity: 1 !important; --split-x: 4rem; --split-y: 4rem; --module-scale: .72; }
+      .story-status { font-size: 0; }
+      .story-status::after { content: "System map / motion reduced"; font: 500 .52rem/1.35 var(--mono); letter-spacing: .08em; }
+      .story-module { opacity: 1 !important; --module-scale: .58; }
+      .story-module.data { --module-x: -5rem; --module-y: 0rem; }
+      .story-module.api { --module-x: -2.5rem; --module-y: -4rem; }
+      .story-module.context { --module-x: 2.5rem; --module-y: -4rem; }
+      .story-module.model { --module-x: 5rem; --module-y: 0rem; }
+      .story-module.control { --module-x: 2.5rem; --module-y: 4rem; }
+      .story-module.action { --module-x: -2.5rem; --module-y: 4rem; }
       .story-connector { --connector-size: 7rem; --connector-opacity: 1; }
       .phase-label { display: none; }
       .phase-label:last-child { display: block; opacity: 1; transform: none; }
@@ -397,13 +656,14 @@
     <a class="brand" href="#home" aria-label="Prakash Reddy, home" data-cursor="Top">Prakash <span>AI Engineer</span></a>
     <nav class="desktop-nav" aria-label="Primary navigation">
       <a class="nav-link" href="#work" data-cursor="Go">Work</a>
+      <a class="nav-link" href="#experience" data-cursor="Go">Experience</a>
       <a class="nav-link" href="#about" data-cursor="Go">About</a>
       <a class="nav-link" href="#contact" data-cursor="Go">Contact</a>
     </nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-label">Menu</span></button>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
-    <a href="#work"><span>01</span>Work</a><a href="#skills"><span>02</span>Skills</a><a href="#experience"><span>03</span>Experience</a><a href="#about"><span>04</span>About</a><a href="#contact"><span>05</span>Contact</a>
+    <a href="#work"><span>01</span>Work</a><a href="#experience"><span>02</span>Experience</a><a href="#skills"><span>03</span>Technology</a><a href="#about"><span>04</span>About</a><a href="#contact"><span>05</span>Contact</a>
   </nav>
 
   <main id="main">
@@ -418,139 +678,223 @@
         <span class="mask-line line-3"><span>Systems<span class="accent">.</span></span></span>
       </h1>
       <div class="hero-bottom reveal">
-        <div class="hero-object-track" aria-hidden="true"><div class="tech-object"><i class="rail"></i><i class="core"></i><i class="node left"></i><i class="node right"></i></div></div>
+        <div class="hero-object-track" aria-hidden="true">
+          <div class="tech-object"><i class="rail"></i><i class="core"></i><i class="node left"></i><i class="node right"></i></div>
+          <div class="object-stages">
+            <span class="object-stage is-active">Data</span><span class="object-stage">Context</span><span class="object-stage">Model</span><span class="object-stage">Agent</span><span class="object-stage">Action</span>
+          </div>
+        </div>
         <p class="hero-copy">I turn AI ideas into dependable backend workflows—grounded, observable, and built for real use.</p>
-        <a class="text-link hero-cta" href="#work" data-cursor="View"><span class="label">Selected work</span><span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="text-link hero-cta" href="#system" data-cursor="View"><span class="label">Enter system</span><span class="arrow" aria-hidden="true">↓</span></a>
       </div>
     </section>
 
     <section class="statement scene scene-dark section-shell" id="intro" aria-labelledby="statement-title">
       <div class="background-word" aria-hidden="true">SYSTEMS</div>
       <div class="statement-grid">
-        <p class="section-index reveal">00 / Position</p>
-        <h2 class="display statement-title reveal-mask" id="statement-title">
-          <span class="mask-line"><span>Clean code.</span></span><span class="mask-line"><span>Grounded AI.</span></span><span class="mask-line"><span>Real impact.</span></span>
+        <p class="section-index reveal">01 / Philosophy</p>
+        <h2 class="display statement-title reveal-mask" id="statement-title" aria-label="Clean code. Grounded AI. Real impact.">
+          <span class="mask-line"><span>Clean code.</span></span> <span class="mask-line"><span>Grounded AI.</span></span> <span class="mask-line"><span>Real impact.</span></span>
         </h2>
         <p class="statement-copy reveal">Strong AI products begin with the unglamorous work: clear interfaces, trustworthy context, reliable data, and systems people can understand.</p>
       </div>
     </section>
 
+    <section class="story scene scene-dark" id="system" aria-labelledby="story-heading">
+      <div class="story-sticky">
+        <div class="story-top">
+          <p class="section-index">02 / System</p>
+          <p class="section-kind">System anatomy</p>
+          <p class="story-status">Scroll to assemble / <span data-story-progress>000</span>%</p>
+        </div>
+        <div class="story-field" aria-hidden="true">
+          <div class="story-axis"></div>
+          <div class="story-machine"><i class="rail"></i><i class="core"><span></span></i><i class="node left"></i><i class="node right"></i></div>
+          <div class="story-connector"></div>
+          <div class="story-module data" data-node="data">Data</div>
+          <div class="story-module api" data-node="api">API</div>
+          <div class="story-module context" data-node="context">Context</div>
+          <div class="story-module model" data-node="model">Model</div>
+          <div class="story-module control" data-node="control">Control</div>
+          <div class="story-module action" data-node="action">Action</div>
+          <p class="phase-label is-active" data-phase="0">Ingest the data.</p>
+          <p class="phase-label" data-phase="1">Shape the interface.</p>
+          <p class="phase-label" data-phase="2">Build the context.</p>
+          <p class="phase-label" data-phase="3">Invoke the model.</p>
+          <p class="phase-label" data-phase="4">Add the controls.</p>
+          <p class="phase-label" data-phase="5">Deliver the action.</p>
+        </div>
+        <div class="story-bottom"><p>Data becomes useful only when context, interfaces, model behavior, and controls operate as one observable system.</p></div>
+        <div class="story-final">
+          <div class="story-final-inner">
+            <p class="story-final-kicker"><span>System assembled</span><span>Next / Case study 01</span></p>
+            <h2 id="story-heading">System <span class="indent">becomes work.</span></h2>
+            <p class="story-final-note">The same architecture now resolves into a real retrieval workflow—the first selected project.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="projects scene scene-light section-shell" id="work" aria-labelledby="work-title">
       <header class="section-head">
-        <p class="section-index reveal">01 / Work</p><p class="section-kind reveal">Selected systems</p>
+        <p class="section-index reveal">03 / Work</p><p class="section-kind reveal">Selected systems</p>
         <p class="section-intro reveal">Practical AI, automation, cloud, and backend work shaped around clarity, traceability, and maintainability.</p>
-        <h2 class="display section-title reveal-mask" id="work-title"><span class="mask-line"><span>From idea</span></span><span class="mask-line indent"><span>to impact.</span></span></h2>
+        <h2 class="display section-title reveal-mask" id="work-title" aria-label="From idea to impact."><span class="mask-line"><span>From idea</span></span> <span class="mask-line indent"><span>to impact.</span></span></h2>
       </header>
 
       <article class="project">
         <p class="project-no">01</p><div class="project-main">
-          <h3 class="display project-title reveal-mask"><span class="mask-line"><span>Healthcare RAG</span></span><span class="mask-line"><span>Assistant Backend</span></span></h3>
+          <h3 class="display project-title reveal-mask" aria-label="Healthcare RAG Assistant Backend"><span class="mask-line"><span>Healthcare RAG</span></span> <span class="mask-line"><span>Assistant Backend</span></span></h3>
           <div class="project-grid">
-            <div class="project-visual-wrap visual-reveal" data-cursor="View"><div class="project-visual"><span class="visual-label">System / 01</span><img src="assets/prakash-ai-workspace.png" alt="Abstract technical workspace representing a healthcare retrieval system" loading="lazy" decoding="async"></div></div>
-            <div class="project-copy reveal"><p class="project-description">A backend service for document-aware healthcare Q&amp;A, structured around ingestion, chunking, vector retrieval, grounded responses, and traceable sources.</p><p class="project-tech">Python / FastAPI / RAG / Vector Search / LLM APIs</p></div>
+            <div class="project-visual-wrap visual-reveal">
+              <div class="project-visual">
+                <span class="visual-label">Retrieval architecture / 01</span>
+                <div class="rag-visual">
+                  <picture>
+                    <source srcset="assets/prakash-ai-workspace.webp" type="image/webp">
+                    <img src="assets/prakash-ai-workspace.png" width="1440" height="874" alt="Technical AI workspace illustrating the retrieval pipeline behind the healthcare assistant" loading="lazy" decoding="async">
+                  </picture>
+                  <div class="rag-pipeline" aria-hidden="true"><span>Documents</span><span>Chunks</span><span>Embeddings</span><span>Vector search</span><span>Retrieval</span><span>LLM</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy reveal">
+              <p class="project-type">RAG / Backend system</p>
+              <p class="project-description">A backend service for document-aware healthcare Q&amp;A, structured around ingestion, chunking, vector retrieval, grounded responses, and traceable sources.</p>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Healthcare questions require document context rather than an ungrounded response.</dd></div>
+                <div><dt>Approach</dt><dd>Ingest, chunk, embed, retrieve, then answer with traceable source context.</dd></div>
+                <div><dt>System</dt><dd>Documents → chunks → embeddings → vector search → retrieval → LLM.</dd></div>
+              </dl>
+              <p class="project-tech">Python / FastAPI / RAG / Vector Search / LLM APIs</p>
+            </div>
           </div>
         </div>
       </article>
 
       <article class="project">
         <p class="project-no">02</p><div class="project-main">
-          <h3 class="display project-title reveal-mask"><span class="mask-line"><span>Enterprise Policy</span></span><span class="mask-line"><span>Intelligence</span></span></h3>
+          <h3 class="display project-title reveal-mask" aria-label="Enterprise Policy Intelligence"><span class="mask-line"><span>Enterprise Policy</span></span> <span class="mask-line"><span>Intelligence</span></span></h3>
           <div class="project-grid">
-            <div class="project-visual-wrap visual-reveal" data-cursor="Open"><div class="project-visual"><span class="visual-label">Interface / 02</span>
-              <div class="interface-visual" aria-hidden="true"><div class="interface-side"><span class="interface-number">02</span><span class="meta">Policy corpus<br>Indexed / Ready</span></div><div class="interface-main"><div class="interface-query"><span>Query / PTO policy</span><span>00:01.24</span></div><div class="interface-answer">Answer with source, not assumption.</div><div class="interface-sources"><span>Source 01<br>Employee handbook</span><span>Source 02<br>Benefits policy</span><span>Confidence<br>Grounded</span></div></div></div>
+            <div class="project-visual-wrap visual-reveal"><div class="project-visual"><span class="visual-label">Interface / 02</span>
+              <div class="interface-visual" aria-hidden="true"><div class="interface-side"><span class="interface-number">02</span><span class="meta">Policy corpus<br>Indexed / Ready</span></div><div class="interface-main"><div class="interface-query"><span>Request / Policy question</span><span>00:01.24</span></div><div class="interface-answer">Answer with source, not assumption.</div><div class="interface-sources"><span>Source 01<br>Employee handbook</span><span>Source 02<br>Benefits policy</span><span>Confidence<br>Grounded</span></div><div class="policy-chain"><span>Request</span><b>→</b><span>Retrieve</span><b>→</b><span>Cite</span><b>→</b><span>Answer</span></div></div></div>
             </div></div>
-            <div class="project-copy reveal"><p class="project-description">A policy assistant that retrieves enterprise documents, returns context-aware answers, and exposes the source material behind every response.</p><p class="project-tech">Python / LangChain / Embeddings / Semantic Search / Prompt Design</p><a class="text-link" href="https://github.com/Prakash9121/PolicyAI-Assistant" target="_blank" rel="noopener noreferrer" data-cursor="Open">View repository <span class="arrow" aria-hidden="true">↗</span></a></div>
+            <div class="project-copy reveal">
+              <p class="project-type">Enterprise retrieval / Source-aware assistant</p>
+              <p class="project-description">A policy assistant that retrieves enterprise documents, returns context-aware answers, and exposes the source material behind every response.</p>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Policy answers are only useful when the supporting document remains visible.</dd></div>
+                <div><dt>Approach</dt><dd>Retrieve relevant policy context, synthesize an answer, and expose citations.</dd></div>
+                <div><dt>System</dt><dd>Request → semantic retrieval → policy context → cited response.</dd></div>
+              </dl>
+              <p class="project-tech">Python / LangChain / Embeddings / Semantic Search / Prompt Design</p>
+              <a class="text-link" href="https://github.com/Prakash9121/PolicyAI-Assistant" target="_blank" rel="noopener noreferrer" data-cursor="Code">Source <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </article>
 
       <article class="project">
         <p class="project-no">03</p><div class="project-main">
-          <h3 class="display project-title reveal-mask"><span class="mask-line"><span>Finance</span></span><span class="mask-line"><span>Reconciliation</span></span></h3>
+          <h3 class="display project-title reveal-mask" aria-label="Finance Reconciliation"><span class="mask-line"><span>Finance</span></span> <span class="mask-line"><span>Reconciliation</span></span></h3>
           <div class="project-grid">
-            <div class="project-visual-wrap visual-reveal" data-cursor="View"><div class="project-visual"><span class="visual-label">Automation / 03</span><div class="metric-visual" aria-hidden="true"><div class="metric-top"><span>Manual effort</span><span>Reduced</span></div><div class="metric-value">80%</div><div class="metric-bottom"><span>Rule-based matching<br>Exception routing</span><span>Auditable outputs<br>Human review</span></div></div></div></div>
-            <div class="project-copy reveal"><p class="project-description">An automated reconciliation workflow that standardizes financial data, matches transactions, isolates exceptions, and shortens repetitive manual review.</p><p class="project-tech">Python / Pandas / ETL / Validation Rules / Reporting</p></div>
+            <div class="project-visual-wrap visual-reveal"><div class="project-visual"><span class="visual-label">Transaction pipeline / 03</span><div class="metric-visual" aria-hidden="true"><div class="metric-top"><span>Manual effort</span><span>Reduced</span></div><div class="metric-value">80%</div><div class="metric-bottom"><span>Rule-based matching<br>Exception routing</span><span>Auditable outputs<br>Human review</span></div><div class="data-flow"><span>Events</span><span>Standardize</span><span>Match</span><span>Exceptions</span><span>Report</span></div></div></div></div>
+            <div class="project-copy reveal">
+              <p class="project-type">Data automation / Reconciliation</p>
+              <p class="project-description">An automated reconciliation workflow that standardizes financial data, matches transactions, isolates exceptions, and shortens repetitive manual review.</p>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Manual transaction matching makes exceptions slow to isolate and review.</dd></div>
+                <div><dt>Approach</dt><dd>Standardize inputs, apply validation rules, match records, and route exceptions.</dd></div>
+                <div><dt>System</dt><dd>Events → processing → matching → exception review → report.</dd></div>
+              </dl>
+              <p class="project-tech">Python / Pandas / ETL / Validation Rules / Reporting</p>
+            </div>
           </div>
         </div>
       </article>
 
       <article class="project">
         <p class="project-no">04</p><div class="project-main">
-          <h3 class="display project-title reveal-mask"><span class="mask-line"><span>Full-Stack</span></span><span class="mask-line"><span>Banking Modules</span></span></h3>
+          <h3 class="display project-title reveal-mask" aria-label="Full-Stack Banking Modules"><span class="mask-line"><span>Full-Stack</span></span> <span class="mask-line"><span>Banking Modules</span></span></h3>
           <div class="project-grid">
-            <div class="project-visual-wrap visual-reveal" data-cursor="View"><div class="project-visual"><span class="visual-label">Product / 04</span><div class="modules-visual" aria-hidden="true"><div class="module-cell" data-index="01"><strong>Accounts</strong></div><div class="module-cell" data-index="02"><strong>Transfers</strong></div><div class="module-cell" data-index="03"><strong>Audit</strong></div><div class="module-cell" data-index="04"><strong>Access</strong></div></div></div></div>
-            <div class="project-copy reveal"><p class="project-description">Banking application modules connecting clear web interfaces with Python services, relational data models, authentication, and secure transaction workflows.</p><p class="project-tech">Python / Django / SQL / JavaScript / REST APIs</p></div>
+            <div class="project-visual-wrap visual-reveal"><div class="project-visual"><span class="visual-label">Service architecture / 04</span><div class="modules-visual" aria-hidden="true"><div class="module-cell" data-index="01"><strong>Client</strong></div><div class="module-cell" data-index="02"><strong>API</strong></div><div class="module-cell" data-index="03"><strong>Auth</strong></div><div class="module-cell" data-index="04"><strong>Service</strong></div><div class="module-cell" data-index="05"><strong>Database</strong></div></div></div></div>
+            <div class="project-copy reveal">
+              <p class="project-type">Full stack / Banking workflow</p>
+              <p class="project-description">Banking application modules connecting clear web interfaces with Python services, relational data models, authentication, and secure transaction workflows.</p>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Banking workflows require clear interfaces, access control, and dependable transaction handling.</dd></div>
+                <div><dt>Approach</dt><dd>Connect web modules to authenticated services and relational data models.</dd></div>
+                <div><dt>System</dt><dd>Client → API → authentication → service → database.</dd></div>
+              </dl>
+              <p class="project-tech">Python / Django / SQL / JavaScript / REST APIs</p>
+            </div>
           </div>
         </div>
       </article>
 
       <article class="project">
         <p class="project-no">05</p><div class="project-main">
-          <h3 class="display project-title reveal-mask"><span class="mask-line"><span>AWS Deployment</span></span><span class="mask-line"><span>&amp; Troubleshooting</span></span></h3>
+          <h3 class="display project-title reveal-mask" aria-label="AWS Deployment &amp; Troubleshooting"><span class="mask-line"><span>AWS Deployment</span></span> <span class="mask-line"><span>&amp; Troubleshooting</span></span></h3>
           <div class="project-grid">
-            <div class="project-visual-wrap visual-reveal" data-cursor="View"><div class="project-visual"><span class="visual-label">Infrastructure / 05</span><div class="cloud-visual" aria-hidden="true"><div class="cloud-map"><div class="cloud-node">Application<br>EC2</div><div class="cloud-node">Storage<br>S3</div><div class="cloud-node">Delivery<br>CI / CD</div></div></div></div></div>
-            <div class="project-copy reveal"><p class="project-description">Cloud deployment work focused on reliable application delivery, infrastructure diagnosis, log-driven troubleshooting, and repeatable release paths.</p><p class="project-tech">AWS / EC2 / S3 / CI/CD / Monitoring / Linux</p></div>
+            <div class="project-visual-wrap visual-reveal"><div class="project-visual"><span class="visual-label">Delivery path / 05</span><div class="cloud-visual" aria-hidden="true"><div class="cloud-map"><div class="cloud-node">Application<br>EC2</div><div class="cloud-node">Storage<br>S3</div><div class="cloud-node">Delivery<br>CI / CD</div><div class="cloud-flow"><span>Source</span><span>CI / CD</span><span>Deploy</span><span>Cloud</span><span>Observe</span></div></div></div></div></div>
+            <div class="project-copy reveal">
+              <p class="project-type">Cloud / Delivery &amp; operations</p>
+              <p class="project-description">Cloud deployment work focused on reliable application delivery, infrastructure diagnosis, log-driven troubleshooting, and repeatable release paths.</p>
+              <dl class="project-facts">
+                <div><dt>Problem</dt><dd>Reliable releases require a repeatable delivery path and visible runtime behavior.</dd></div>
+                <div><dt>Approach</dt><dd>Deploy through a consistent cloud workflow, then diagnose with logs and monitoring.</dd></div>
+                <div><dt>System</dt><dd>Source → CI/CD → deployment → cloud services → observability.</dd></div>
+              </dl>
+              <p class="project-tech">AWS / EC2 / S3 / CI/CD / Monitoring / Linux</p>
+            </div>
           </div>
         </div>
       </article>
     </section>
 
-    <section class="story scene scene-dark" id="system" aria-labelledby="story-heading">
-      <div class="story-sticky">
-        <div class="story-top"><p class="section-index">02 / Method</p><p class="section-kind">System anatomy</p><p class="story-status">Scroll to assemble / <span data-story-progress>000</span>%</p></div>
-        <div class="story-field" aria-hidden="true">
-          <div class="story-axis"></div><div class="story-machine"><i class="rail"></i><i class="core"><span></span></i><i class="node left"></i><i class="node right"></i></div><div class="story-connector"></div>
-          <div class="story-module api">API</div><div class="story-module data">Data</div><div class="story-module context">Context</div><div class="story-module controls">Controls</div>
-          <p class="phase-label is-active" data-phase="0">Define the problem.</p><p class="phase-label" data-phase="1">Connect the parts.</p><p class="phase-label" data-phase="2">Ground the answer.</p><p class="phase-label" data-phase="3">Ship with control.</p>
-        </div>
-        <div class="story-bottom"><p>One precise workflow: understand the problem, shape the interfaces, connect trustworthy context, then deliver with feedback and observability.</p></div>
-        <div class="story-final"><h2 id="story-heading">System<br>online.</h2></div>
+    <section class="experience scene scene-dark section-shell" id="experience" aria-labelledby="experience-title">
+      <header class="section-head"><p class="section-index reveal">04 / Experience</p><p class="section-kind reveal">Field work</p><p class="section-intro reveal">Hands-on engineering across AI, financial systems, full-stack delivery, and cloud operations.</p><h2 class="display section-title reveal-mask" id="experience-title" aria-label="Built in the real world."><span class="mask-line"><span>Built in</span></span> <span class="mask-line"><span>the real world.</span></span></h2></header>
+      <div class="timeline">
+        <article class="timeline-row reveal"><p class="timeline-date">2026 — Present<br>Irving, TX</p><h3 class="timeline-company"><small>Employer</small>McKesson</h3><div class="timeline-role"><h3>Python Generative AI Engineer</h3><ul><li>Build Python services and Generative AI workflows for enterprise healthcare use cases.</li><li>Design retrieval, grounding, and validation patterns for dependable responses.</li><li>Collaborate across product and engineering to move prototypes toward production.</li></ul></div></article>
+        <article class="timeline-row reveal"><p class="timeline-date">2021 — 2023</p><h3 class="timeline-company"><small>Employer</small>Vensphere Technologies<span class="timeline-client"><small>Client</small>Bank of Africa</span></h3><div class="timeline-role"><h3>Junior Full Stack Python Developer</h3><ul><li>Delivered Python and web modules for banking workflows and internal operations.</li><li>Built REST integrations, database-backed features, and maintainable user interfaces.</li><li>Supported testing, issue resolution, and iterative releases with distributed teams.</li></ul></div></article>
+        <article class="timeline-row reveal"><p class="timeline-date">2020<br>India</p><h3 class="timeline-company"><small>Employer</small>ShaTech Consultancy</h3><div class="timeline-role"><h3>AWS Cloud Computing Intern</h3><p>Worked with AWS infrastructure, application deployment, cloud storage, monitoring, and practical troubleshooting.</p></div></article>
+        <article class="timeline-row reveal"><p class="timeline-date">2020<br>India</p><h3 class="timeline-company"><small>Employer</small>Exposys Data Labs</h3><div class="timeline-role"><h3>Application Development Intern / Junior Python Developer</h3><p>Built and tested Python application features, worked with structured data, and strengthened development fundamentals.</p></div></article>
       </div>
     </section>
 
     <section class="index-section scene scene-light section-shell" id="skills" aria-labelledby="skills-title">
-      <header class="section-head"><p class="section-index reveal">03 / Index</p><p class="section-kind reveal">Capabilities</p><p class="section-intro reveal">A working toolkit organized by system role—not a wall of badges.</p><h2 class="display section-title reveal-mask" id="skills-title"><span class="mask-line"><span>Technology</span></span><span class="mask-line indent"><span>as material.</span></span></h2></header>
+      <header class="section-head"><p class="section-index reveal">05 / Technology</p><p class="section-kind reveal">Capability index</p><p class="section-intro reveal">A working toolkit organized by system role—not a wall of badges.</p><h2 class="display section-title reveal-mask" id="skills-title" aria-label="Technology as material."><span class="mask-line"><span>Technology</span></span> <span class="mask-line indent"><span>as material.</span></span></h2></header>
       <div class="index-list">
-        <div class="index-row reveal"><span class="project-no">01</span><h3 class="index-name">Python &amp; Backend</h3><p class="index-details">Python, FastAPI, Django, REST APIs, Pydantic, testing, service design</p></div>
-        <div class="index-row reveal"><span class="project-no">02</span><h3 class="index-name">GenAI &amp; RAG</h3><p class="index-details">LLM APIs, LangChain, prompt engineering, embeddings, vector search, grounded generation</p></div>
-        <div class="index-row reveal"><span class="project-no">03</span><h3 class="index-name">Data &amp; ETL</h3><p class="index-details">Pandas, SQL, validation, transformation, reconciliation, structured pipelines</p></div>
-        <div class="index-row reveal"><span class="project-no">04</span><h3 class="index-name">Cloud &amp; Delivery</h3><p class="index-details">AWS, EC2, S3, Linux, CI/CD, monitoring, deployment troubleshooting</p></div>
-        <div class="index-row reveal"><span class="project-no">05</span><h3 class="index-name">Full Stack</h3><p class="index-details">JavaScript, HTML, CSS, accessible interfaces, API integration, relational databases</p></div>
-        <div class="index-row reveal"><span class="project-no">06</span><h3 class="index-name">Practice</h3><p class="index-details">Git, Agile delivery, documentation, code review, debugging, collaboration</p></div>
-      </div>
-    </section>
-
-    <section class="experience scene scene-dark section-shell" id="experience" aria-labelledby="experience-title">
-      <header class="section-head"><p class="section-index reveal">04 / Experience</p><p class="section-kind reveal">Field work</p><p class="section-intro reveal">Hands-on engineering across AI, financial systems, full-stack delivery, and cloud operations.</p><h2 class="display section-title reveal-mask" id="experience-title"><span class="mask-line"><span>Built in</span></span><span class="mask-line"><span>the real world.</span></span></h2></header>
-      <div class="timeline">
-        <article class="timeline-row reveal"><p class="timeline-date">2026 — Now<br>Irving, TX</p><h3 class="timeline-company">McKesson</h3><div class="timeline-role"><h3>Python Generative AI Engineer</h3><ul><li>Build Python services and Generative AI workflows for enterprise healthcare use cases.</li><li>Design retrieval, grounding, and validation patterns for dependable responses.</li><li>Collaborate across product and engineering to move prototypes toward production.</li></ul></div></article>
-        <article class="timeline-row reveal"><p class="timeline-date">2021 — 2023<br>Bank of Africa</p><h3 class="timeline-company">Vensphere Technologies</h3><div class="timeline-role"><h3>Junior Full Stack Python Developer</h3><ul><li>Delivered Python and web modules for banking workflows and internal operations.</li><li>Built REST integrations, database-backed features, and maintainable user interfaces.</li><li>Supported testing, issue resolution, and iterative releases with distributed teams.</li></ul></div></article>
-        <article class="timeline-row reveal"><p class="timeline-date">2020<br>India</p><h3 class="timeline-company">ShaTech Consultancy</h3><div class="timeline-role"><h3>AWS Cloud Computing Intern</h3><p>Worked with AWS infrastructure, application deployment, cloud storage, monitoring, and practical troubleshooting.</p></div></article>
-        <article class="timeline-row reveal"><p class="timeline-date">2020<br>India</p><h3 class="timeline-company">Exposys Data Labs</h3><div class="timeline-role"><h3>Application Development Intern / Junior Python Developer</h3><p>Built and tested Python application features, worked with structured data, and strengthened development fundamentals.</p></div></article>
+        <div class="index-row reveal"><span class="project-no">01</span><h3 class="index-name">AI / LLM</h3><p class="index-details">LLM APIs, LangChain, prompt engineering, embeddings, vector search, grounded generation</p></div>
+        <div class="index-row reveal"><span class="project-no">02</span><h3 class="index-name">Backend</h3><p class="index-details">Python, FastAPI, Django, REST APIs, Pydantic, testing, service design</p></div>
+        <div class="index-row reveal"><span class="project-no">03</span><h3 class="index-name">Data</h3><p class="index-details">Pandas, SQL, validation, transformation, reconciliation, structured ETL pipelines</p></div>
+        <div class="index-row reveal"><span class="project-no">04</span><h3 class="index-name">Cloud / MLOps</h3><p class="index-details">AWS, EC2, S3, Linux, CI/CD, monitoring, deployment troubleshooting</p></div>
+        <div class="index-row reveal"><span class="project-no">05</span><h3 class="index-name">Interface</h3><p class="index-details">JavaScript, HTML, CSS, accessible UI, API integration, relational databases</p></div>
+        <div class="index-row reveal"><span class="project-no">06</span><h3 class="index-name">Tools / Practice</h3><p class="index-details">Git, Agile delivery, documentation, code review, debugging, collaboration</p></div>
       </div>
     </section>
 
     <section class="about scene scene-light section-shell" id="about" aria-labelledby="about-title">
-      <header class="section-head"><p class="section-index reveal">05 / About</p><p class="section-kind reveal">Working principle</p></header>
-      <h2 class="display about-title reveal-mask" id="about-title"><span class="mask-line"><span>Ideas into</span></span><span class="mask-line indent"><span>testable</span></span><span class="mask-line"><span>workflows.</span></span></h2>
+      <header class="section-head"><p class="section-index reveal">06 / About</p><p class="section-kind reveal">Working principle</p></header>
+      <h2 class="display about-title reveal-mask" id="about-title" aria-label="Ideas into testable workflows."><span class="mask-line"><span>Ideas into</span></span> <span class="mask-line indent"><span>testable</span></span> <span class="mask-line"><span>workflows.</span></span></h2>
       <div class="about-body reveal"><p class="about-lead">I’m Prakash Reddy, a Python and Generative AI engineer who enjoys translating ambiguous problems into systems that are useful, explainable, and ready to improve.</p><ol class="about-focus"><li><span>01</span>Start with the decision the system must support.</li><li><span>02</span>Make data, interfaces, and failure modes visible.</li><li><span>03</span>Use AI where context and iteration create real leverage.</li><li><span>04</span>Ship something observable, then learn from use.</li></ol></div>
     </section>
 
     <section class="certifications scene scene-light section-shell" id="certifications" aria-labelledby="certifications-title">
-      <header class="section-head"><p class="section-index reveal">06 / Learning</p><p class="section-kind reveal">Certifications</p><p class="section-intro reveal">Focused study across applied AI, prompting, agents, and security.</p><h2 class="display section-title reveal-mask" id="certifications-title"><span class="mask-line"><span>Always</span></span><span class="mask-line indent"><span>in progress.</span></span></h2></header>
+      <header class="section-head"><p class="section-index reveal">07 / Learning</p><p class="section-kind reveal">Certification index</p><p class="section-intro reveal">Supporting study across applied AI, prompting, agents, and security.</p><h2 class="display section-title reveal-mask" id="certifications-title" aria-label="Continued practice."><span class="mask-line"><span>Continued</span></span> <span class="mask-line indent"><span>practice.</span></span></h2></header>
       <div class="cert-list">
-        <article class="cert-row reveal"><p class="cert-date">Google / AI</p><h3 class="cert-name">AI Essentials Specialization</h3><a class="text-link" href="https://coursera.org/verify/specialization/GZ4WK4B8LH8A" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
-        <article class="cert-row reveal"><p class="cert-date">Google / AI</p><h3 class="cert-name">AI Professional Certificate</h3><a class="text-link" href="https://coursera.org/verify/professional-cert/F104TH7HCAW1" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
-        <article class="cert-row reveal"><p class="cert-date">Google / Prompting</p><h3 class="cert-name">Prompting Essentials Specialization</h3><a class="text-link" href="https://coursera.org/verify/specialization/0RNDB9J1UZ9Q" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
-        <article class="cert-row reveal"><p class="cert-date">Microsoft / Agents</p><h3 class="cert-name">AI Agents: Foundations to Applications</h3><a class="text-link" href="https://coursera.org/verify/professional-cert/RXXKZK4PEWWO" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
-        <article class="cert-row reveal"><p class="cert-date">Microsoft / Security</p><h3 class="cert-name">Cybersecurity Analyst</h3><a class="text-link" href="https://coursera.org/verify/professional-cert/B3702EN2UK6C" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
-        <article class="cert-row reveal"><p class="cert-date">Google / Security</p><h3 class="cert-name">Cybersecurity Professional</h3><a class="text-link" href="https://coursera.org/verify/professional-cert/IMZYNEV1XOCH" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
+        <article class="cert-row reveal"><p class="cert-date">01 / Google</p><h3 class="cert-name">AI Essentials Specialization</h3><a class="text-link" href="https://coursera.org/verify/specialization/GZ4WK4B8LH8A" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
+        <article class="cert-row reveal"><p class="cert-date">02 / Google</p><h3 class="cert-name">AI Professional Certificate</h3><a class="text-link" href="https://coursera.org/verify/professional-cert/F104TH7HCAW1" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
+        <article class="cert-row reveal"><p class="cert-date">03 / Google</p><h3 class="cert-name">Prompting Essentials Specialization</h3><a class="text-link" href="https://coursera.org/verify/specialization/0RNDB9J1UZ9Q" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
+        <article class="cert-row reveal"><p class="cert-date">04 / Microsoft</p><h3 class="cert-name">AI Agents: Foundations to Applications</h3><a class="text-link" href="https://coursera.org/verify/professional-cert/RXXKZK4PEWWO" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
+        <article class="cert-row reveal"><p class="cert-date">05 / Microsoft</p><h3 class="cert-name">Cybersecurity Analyst</h3><a class="text-link" href="https://coursera.org/verify/professional-cert/B3702EN2UK6C" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
+        <article class="cert-row reveal"><p class="cert-date">06 / Google</p><h3 class="cert-name">Cybersecurity Professional</h3><a class="text-link" href="https://coursera.org/verify/professional-cert/IMZYNEV1XOCH" target="_blank" rel="noopener noreferrer" data-cursor="Open">Verify <span class="arrow">↗</span></a></article>
       </div>
     </section>
 
     <section class="contact scene scene-dark section-shell" id="contact" aria-labelledby="contact-title">
-      <div class="contact-main"><p class="section-index reveal">07 / Contact</p><h2 class="display contact-title reveal-mask" id="contact-title"><span class="mask-line"><span>Let’s build</span></span><span class="mask-line indent"><span>what works.</span></span></h2>
-        <div class="contact-links reveal"><a class="contact-link" href="mailto:prakashreddyd1816@gmail.com" data-cursor="Mail">Email <span>Write ↗</span></a><div class="copy-row"><span>prakashreddyd1816@gmail.com</span><button type="button" data-copy="prakashreddyd1816@gmail.com">Copy</button></div><a class="contact-link" href="tel:+12039018377" data-cursor="Call">203-901-8377 <span>Call ↗</span></a><a class="contact-link" href="https://www.linkedin.com/in/prakash-d-812251301/" target="_blank" rel="noopener noreferrer" data-cursor="Open">LinkedIn <span>Open ↗</span></a></div>
+      <div class="contact-main"><p class="section-index reveal">08 / Contact</p><h2 class="display contact-title reveal-mask" id="contact-title" aria-label="Let’s build what works."><span class="mask-line"><span>Let’s build</span></span> <span class="mask-line indent"><span>what works.</span></span></h2>
+        <div class="contact-links reveal"><a class="contact-link" href="mailto:prakashreddyd1816@gmail.com" data-cursor="Mail">Email <span>Write ↗</span></a><div class="copy-row"><span>prakashreddyd1816@gmail.com</span><button type="button" data-copy="prakashreddyd1816@gmail.com">Copy</button></div><div class="contact-socials"><a class="contact-link" href="https://www.linkedin.com/in/prakash-d-812251301/" target="_blank" rel="noopener noreferrer" data-cursor="Open">LinkedIn <span>↗</span></a><a class="contact-link" href="https://github.com/Prakash9121" target="_blank" rel="noopener noreferrer" data-cursor="Code">GitHub <span>↗</span></a></div></div>
       </div>
       <footer class="footer-line"><p class="footer-meta">Prakash Reddy / Portfolio</p><p class="footer-meta">Irving, Texas / USA</p><p class="footer-meta">© <span data-year></span> / Built with intent</p></footer>
     </section>
@@ -567,6 +911,7 @@
       const menuLabel = document.querySelector(".menu-label");
       const hero = document.querySelector(".hero");
       const heroObject = document.querySelector(".hero .tech-object");
+      const heroStages = document.querySelectorAll(".object-stage");
       const story = document.querySelector(".story");
       const storyField = document.querySelector(".story-field");
       const machine = document.querySelector(".story-machine");
@@ -627,28 +972,30 @@
         const rect = story.getBoundingClientRect();
         const progress = clamp(-rect.top / Math.max(1, rect.height - window.innerHeight));
         const fieldWidth = storyField.clientWidth;
-        const arrive = range(progress, .03, .25);
-        const split = range(progress, .20, .44);
-        const connect = range(progress, .42, .62);
-        const resolve = range(progress, .64, .82);
+        const arrive = range(progress, .03, .22);
+        const assembly = range(progress, .14, .55);
+        const connect = range(progress, .48, .68);
+        const resolve = range(progress, .69, .84);
         const final = range(progress, .82, .96);
         machine.style.setProperty("--object-x", String(arrive * fieldWidth * .43) + "px");
         machine.style.setProperty("--object-r", String(arrive * 4 - resolve * 4) + "deg");
         machine.style.setProperty("--object-scale", String(1 - resolve * .12));
-        machine.style.setProperty("--core-line", String(split * 145) + "%");
-        const splitX = split * Math.min(fieldWidth * .13, 150);
-        const splitY = split * Math.min(storyField.clientHeight * .19, 110);
-        modules.forEach((module) => {
-          module.style.opacity = String(split);
-          module.style.setProperty("--split-x", String(splitX) + "px");
-          module.style.setProperty("--split-y", String(splitY) + "px");
-          module.style.setProperty("--module-scale", String(.2 + split * .8 - resolve * .13));
+        machine.style.setProperty("--core-line", String(assembly * 145) + "%");
+        const splitX = Math.min(fieldWidth * .13, 150);
+        const splitY = Math.min(storyField.clientHeight * .2, 118);
+        const vectors = [[-1.2, 0], [-.62, -1], [.62, -1], [1.2, 0], [.62, 1], [-.62, 1]];
+        modules.forEach((module, index) => {
+          const moduleProgress = range(progress, .14 + index * .045, .27 + index * .045);
+          module.style.opacity = String(moduleProgress);
+          module.style.setProperty("--module-x", String(vectors[index][0] * splitX * moduleProgress) + "px");
+          module.style.setProperty("--module-y", String(vectors[index][1] * splitY * moduleProgress) + "px");
+          module.style.setProperty("--module-scale", String(.2 + moduleProgress * .8 - resolve * .13));
         });
         connector.style.setProperty("--connector-size", String(connect * Math.min(fieldWidth * .25, 280)) + "px");
         connector.style.setProperty("--connector-opacity", String(connect * (1 - resolve * .6)));
         storyFinal.style.setProperty("--story-final", String(final));
         storyProgress.textContent = String(Math.round(progress * 100)).padStart(3, "0");
-        const phase = progress < .24 ? 0 : progress < .47 ? 1 : progress < .68 ? 2 : 3;
+        const phase = progress < .19 ? 0 : progress < .32 ? 1 : progress < .45 ? 2 : progress < .58 ? 3 : progress < .72 ? 4 : 5;
         phases.forEach((label, index) => label.classList.toggle("is-active", index === phase));
       };
       const updateScroll = () => {
@@ -662,6 +1009,8 @@
           const distance = Math.max(0, track.clientWidth - heroObject.offsetWidth);
           heroObject.style.setProperty("--object-x", String(progress * distance) + "px");
           heroObject.style.setProperty("--object-r", String(progress * 7) + "deg");
+          const activeStage = Math.min(heroStages.length - 1, Math.floor(progress * heroStages.length));
+          heroStages.forEach((stage, index) => stage.classList.toggle("is-active", index === activeStage));
         }
         updateStory();
       };
