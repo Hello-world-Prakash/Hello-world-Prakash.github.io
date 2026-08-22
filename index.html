@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#f2f1ed">
   <meta name="description" content="Prakash Reddy is a Python and Generative AI engineer building dependable RAG, backend, data, and cloud systems.">
   <link rel="canonical" href="https://prakash9121.github.io/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://prakash9121.github.io/">
   <meta property="og:title" content="Prakash Reddy — Python & Generative AI Engineer">
@@ -18,6 +20,20 @@
   <meta name="twitter:title" content="Prakash Reddy — Python & Generative AI Engineer">
   <meta name="twitter:description" content="Backend discipline. Grounded AI. Systems built for real use.">
   <meta name="twitter:image" content="https://prakash9121.github.io/assets/prakash-reddy-social-preview.png">
+  <meta name="twitter:image:alt" content="Editorial portfolio cover for Prakash Reddy, Python and Generative AI engineer">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Prakash Reddy",
+      "url": "https://prakash9121.github.io/",
+      "jobTitle": "Python and Generative AI Engineer",
+      "sameAs": [
+        "https://www.linkedin.com/in/prakash-d-812251301/",
+        "https://github.com/Prakash9121"
+      ]
+    }
+  </script>
   <title>Prakash Reddy — Python & Generative AI Engineer</title>
   <style>
     @font-face {
@@ -70,6 +86,10 @@
     .brand span { font: 500 .56rem/1 var(--mono); letter-spacing: .08em; opacity: .62; }
     .desktop-nav { display: flex; gap: clamp(1.2rem, 2.6vw, 3rem); }
     .nav-link, .menu-toggle { position: relative; padding: .15rem 0 .45rem; border: 0; background: none; font: 600 .67rem/1 var(--mono); text-transform: uppercase; letter-spacing: .09em; cursor: pointer; }
+    .desktop-nav .nav-link { opacity: .68; transition: opacity .35s var(--ease-cinematic); }
+    .desktop-nav .nav-link:hover, .desktop-nav .nav-link:focus-visible, .desktop-nav .nav-link.is-active { opacity: 1; }
+    .desktop-nav .nav-link[data-section]::before { content: ""; position: absolute; top: -.32rem; left: 50%; width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0; transform: translateX(-50%) scale(0); transition: opacity .35s var(--ease-cinematic), transform .35s var(--ease-cinematic); }
+    .desktop-nav .nav-link.is-active::before { opacity: 1; transform: translateX(-50%) scale(1); }
     .nav-link::after, .text-link::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; transform: scaleX(0); transform-origin: right; background: currentColor; transition: transform .5s var(--ease-cinematic); }
     .nav-link:hover::after, .nav-link:focus-visible::after, .text-link:hover::after, .text-link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
     .menu-toggle { display: none; }
@@ -168,6 +188,8 @@
     .metric-visual { display: grid; grid-template-rows: auto 1fr auto auto; padding: clamp(1.2rem, 3vw, 3rem); min-height: inherit; background: var(--accent); color: var(--foreground); }
     .metric-top { display: flex; justify-content: space-between; padding-bottom: .7rem; border-bottom: 1px solid rgba(0,0,0,.35); font: 600 .6rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
     .metric-value { align-self: center; font-family: var(--display); font-size: clamp(9rem, 27vw, 28rem); font-weight: 900; line-height: .67; letter-spacing: -.09em; white-space: nowrap; }
+    .metric-value.metric-words { font-size: clamp(4.25rem, 10.5vw, 11.5rem); line-height: .73; letter-spacing: -.065em; white-space: normal; }
+    .metric-words span { display: block; }
     .metric-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-top: .8rem; border-top: 1px solid rgba(0,0,0,.35); font: 600 .6rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .07em; }
     .modules-visual { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); min-height: inherit; background: var(--background); color: var(--foreground); }
     .module-cell { position: relative; display: grid; align-content: end; min-height: 100%; padding: clamp(1rem, 2vw, 2rem); border-right: 1px solid var(--border-light); overflow: hidden; }
@@ -549,6 +571,7 @@
       .interface-sources span:nth-child(n+2) { display: none; }
       .policy-chain { left: 1rem; right: 1rem; justify-content: flex-end; flex-wrap: wrap; }
       .metric-value { font-size: 38vw; }
+      .metric-value.metric-words { font-size: 20vw; }
       .data-flow span, .cloud-flow span { padding-inline: .2rem; font-size: .43rem; }
       .modules-visual { grid-template-columns: repeat(5, minmax(0, 1fr)); }
       .module-cell { min-height: 100%; padding: .7rem; border-bottom: 0; }
@@ -655,10 +678,11 @@
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Prakash Reddy, home" data-cursor="Top">Prakash <span>AI Engineer</span></a>
     <nav class="desktop-nav" aria-label="Primary navigation">
-      <a class="nav-link" href="#work" data-cursor="Go">Work</a>
-      <a class="nav-link" href="#experience" data-cursor="Go">Experience</a>
-      <a class="nav-link" href="#about" data-cursor="Go">About</a>
-      <a class="nav-link" href="#contact" data-cursor="Go">Contact</a>
+      <a class="nav-link" href="#work" data-section="work" data-cursor="Go">Work</a>
+      <a class="nav-link" href="#experience" data-section="experience" data-cursor="Go">Experience</a>
+      <a class="nav-link" href="#about" data-section="about" data-cursor="Go">About</a>
+      <a class="nav-link" href="#contact" data-section="contact" data-cursor="Go">Contact</a>
+      <!-- Resume link intentionally omitted: no resume asset is present in this repository. -->
     </nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-label">Menu</span></button>
   </header>
@@ -670,7 +694,7 @@
     <section class="hero scene scene-light" id="home" aria-labelledby="hero-title">
       <div class="hero-meta reveal">
         <p class="eyebrow">Python / Generative AI / Backend</p>
-        <p class="meta muted">Irving, Texas<br>Available for meaningful systems</p>
+        <p class="meta muted">Irving, Texas<br>Open to AI engineering opportunities</p>
       </div>
       <h1 class="display hero-title reveal-mask" id="hero-title">
         <span class="mask-line"><span>Build</span></span>
@@ -798,7 +822,7 @@
         <p class="project-no">03</p><div class="project-main">
           <h3 class="display project-title reveal-mask" aria-label="Finance Reconciliation"><span class="mask-line"><span>Finance</span></span> <span class="mask-line"><span>Reconciliation</span></span></h3>
           <div class="project-grid">
-            <div class="project-visual-wrap visual-reveal"><div class="project-visual"><span class="visual-label">Transaction pipeline / 03</span><div class="metric-visual" aria-hidden="true"><div class="metric-top"><span>Manual effort</span><span>Reduced</span></div><div class="metric-value">80%</div><div class="metric-bottom"><span>Rule-based matching<br>Exception routing</span><span>Auditable outputs<br>Human review</span></div><div class="data-flow"><span>Events</span><span>Standardize</span><span>Match</span><span>Exceptions</span><span>Report</span></div></div></div></div>
+            <div class="project-visual-wrap visual-reveal"><div class="project-visual"><span class="visual-label">Transaction pipeline / 03</span><div class="metric-visual" aria-hidden="true"><div class="metric-top"><span>Reconciliation flow</span><span>Automated</span></div><div class="metric-value metric-words"><span>Match</span><span>Review</span><span>Report</span></div><div class="metric-bottom"><span>Rule-based matching<br>Exception routing</span><span>Auditable outputs<br>Human review</span></div><div class="data-flow"><span>Events</span><span>Standardize</span><span>Match</span><span>Exceptions</span><span>Report</span></div></div></div></div>
             <div class="project-copy reveal">
               <p class="project-type">Data automation / Reconciliation</p>
               <p class="project-description">An automated reconciliation workflow that standardizes financial data, matches transactions, isolates exceptions, and shortens repetitive manual review.</p>
@@ -836,7 +860,7 @@
         <p class="project-no">05</p><div class="project-main">
           <h3 class="display project-title reveal-mask" aria-label="AWS Deployment &amp; Troubleshooting"><span class="mask-line"><span>AWS Deployment</span></span> <span class="mask-line"><span>&amp; Troubleshooting</span></span></h3>
           <div class="project-grid">
-            <div class="project-visual-wrap visual-reveal"><div class="project-visual"><span class="visual-label">Delivery path / 05</span><div class="cloud-visual" aria-hidden="true"><div class="cloud-map"><div class="cloud-node">Application<br>EC2</div><div class="cloud-node">Storage<br>S3</div><div class="cloud-node">Delivery<br>CI / CD</div><div class="cloud-flow"><span>Source</span><span>CI / CD</span><span>Deploy</span><span>Cloud</span><span>Observe</span></div></div></div></div></div>
+            <div class="project-visual-wrap visual-reveal"><div class="project-visual"><span class="visual-label">Delivery path / 05</span><div class="cloud-visual" aria-hidden="true"><div class="cloud-map"><div class="cloud-node">Application<br>EC2</div><div class="cloud-node">Storage<br>S3</div><div class="cloud-node">Delivery<br>CI/CD</div><div class="cloud-flow"><span>Source</span><span>CI/CD</span><span>Deploy</span><span>Cloud</span><span>Observe</span></div></div></div></div></div>
             <div class="project-copy reveal">
               <p class="project-type">Cloud / Delivery &amp; operations</p>
               <p class="project-description">Cloud deployment work focused on reliable application delivery, infrastructure diagnosis, log-driven troubleshooting, and repeatable release paths.</p>
@@ -920,6 +944,7 @@
       const phases = document.querySelectorAll(".phase-label");
       const storyProgress = document.querySelector("[data-story-progress]");
       const storyFinal = document.querySelector(".story-final");
+      const sectionNavLinks = Array.from(document.querySelectorAll(".desktop-nav [data-section]"));
       let framePending = false;
 
       document.querySelector("[data-year]").textContent = new Date().getFullYear();
@@ -931,6 +956,33 @@
       menuButton.addEventListener("click", () => setMenu(!body.classList.contains("menu-open")));
       document.querySelectorAll(".mobile-menu a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
       window.addEventListener("keydown", (event) => { if (event.key === "Escape") setMenu(false); });
+
+      if ("IntersectionObserver" in window && sectionNavLinks.length) {
+        const navObserver = new IntersectionObserver((entries) => {
+          const current = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (!current) return;
+          sectionNavLinks.forEach((link) => {
+            const isActive = link.dataset.section === current.target.id;
+            link.classList.toggle("is-active", isActive);
+            if (isActive) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }, { rootMargin: "-30% 0px -60% 0px", threshold: [0, .01] });
+        sectionNavLinks.forEach((link) => {
+          const section = document.getElementById(link.dataset.section);
+          if (section) navObserver.observe(section);
+          link.addEventListener("click", () => {
+            sectionNavLinks.forEach((item) => {
+              const isActive = item === link;
+              item.classList.toggle("is-active", isActive);
+              if (isActive) item.setAttribute("aria-current", "location");
+              else item.removeAttribute("aria-current");
+            });
+          });
+        });
+      }
 
       document.querySelectorAll("[data-copy]").forEach((button) => {
         button.addEventListener("click", async () => {
