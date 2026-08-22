@@ -1537,6 +1537,299 @@
         padding: 24px;
       }
     }
+
+    /* Skeuomorphic instrument-panel theme
+       Tactile and dimensional, while staying appropriate for an AI engineer. */
+    :root {
+      --desk: #d9c19b;
+      --paper: #fffaf0;
+      --paper-shadow: #d5c3a6;
+      --bezel: #242b33;
+      --bezel-deep: #10151a;
+      --metal: #d6d2c7;
+      --metal-dark: #8f918e;
+      --signal: #ff7918;
+      --signal-green: #18a579;
+      --radius: 14px;
+      --shadow:
+        0 2px 2px rgba(255, 255, 255, 0.88) inset,
+        0 -2px 3px rgba(83, 54, 26, 0.14) inset,
+        0 14px 26px rgba(70, 45, 22, 0.18),
+        0 3px 7px rgba(70, 45, 22, 0.12);
+    }
+
+    body {
+      background:
+        linear-gradient(90deg, rgba(93, 55, 23, 0.035) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.20) 1px, transparent 1px),
+        radial-gradient(circle at 12% 8%, rgba(255, 249, 224, 0.98), transparent 28%),
+        linear-gradient(145deg, #e6d3ad 0%, #f3e5c6 42%, #d4bd99 100%);
+      background-size: 72px 100%, 100% 7px, auto, auto;
+    }
+
+    body::before {
+      background-image:
+        repeating-linear-gradient(92deg, rgba(110, 70, 32, 0.025) 0 1px, transparent 1px 9px),
+        linear-gradient(rgba(255, 255, 255, 0.12), rgba(87, 54, 23, 0.04));
+      background-size: auto;
+      mask-image: none;
+    }
+
+    body::after {
+      background: radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.46), transparent 48%);
+      background-size: auto;
+      mask-image: none;
+    }
+
+    .topbar {
+      border-bottom: 1px solid rgba(68, 47, 27, 0.42);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.10), transparent 48%),
+        linear-gradient(90deg, #393c3d, #262c30 48%, #34393a);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.18) inset,
+        0 -2px 0 rgba(0, 0, 0, 0.34) inset,
+        0 8px 18px rgba(57, 37, 18, 0.22);
+    }
+
+    .brand {
+      color: #fffaf0;
+      text-shadow: 0 1px 1px #000;
+    }
+
+    .brand-mark {
+      border: 1px solid #0e1114;
+      background: linear-gradient(145deg, #ff9e41, #c74609);
+      box-shadow:
+        0 1px 1px rgba(255, 255, 255, 0.5) inset,
+        0 -2px 3px rgba(80, 18, 0, 0.48) inset,
+        0 3px 6px rgba(0, 0, 0, 0.42);
+      text-shadow: 0 1px 1px rgba(67, 18, 0, 0.68);
+    }
+
+    .nav-links {
+      padding: 6px;
+      border: 1px solid #101417;
+      background: linear-gradient(180deg, #171c20, #30363a);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.16),
+        0 2px 5px rgba(0, 0, 0, 0.52) inset;
+    }
+
+    .nav-links a {
+      color: #d8d6ce;
+      text-shadow: 0 1px 1px #000;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: linear-gradient(180deg, #ff9638, #d94d0a);
+      box-shadow:
+        0 1px 1px rgba(255, 255, 255, 0.48) inset,
+        0 -2px 2px rgba(95, 25, 0, 0.42) inset,
+        0 2px 4px rgba(0, 0, 0, 0.46);
+    }
+
+    .menu-btn {
+      border-color: #11161a;
+      color: #fff;
+      background: linear-gradient(180deg, #4b5358, #22282c);
+      box-shadow:
+        0 1px 1px rgba(255, 255, 255, 0.24) inset,
+        0 -2px 2px rgba(0, 0, 0, 0.48) inset,
+        0 2px 4px rgba(0, 0, 0, 0.34);
+      text-shadow: 0 1px 1px #000;
+    }
+
+    .hero-visual {
+      padding: 12px;
+      border: 1px solid #080b0d;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 18px 18px, #090b0c 0 3px, #646b6c 3.5px 5px, transparent 5.5px),
+        radial-gradient(circle at calc(100% - 18px) 18px, #090b0c 0 3px, #646b6c 3.5px 5px, transparent 5.5px),
+        radial-gradient(circle at 18px calc(100% - 18px), #090b0c 0 3px, #646b6c 3.5px 5px, transparent 5.5px),
+        radial-gradient(circle at calc(100% - 18px) calc(100% - 18px), #090b0c 0 3px, #646b6c 3.5px 5px, transparent 5.5px),
+        linear-gradient(145deg, #51595d, #151b1f 55%, #343b3e);
+      box-shadow:
+        0 2px 2px rgba(255, 255, 255, 0.2) inset,
+        0 -3px 4px rgba(0, 0, 0, 0.66) inset,
+        0 22px 34px rgba(55, 34, 14, 0.34),
+        0 5px 9px rgba(0, 0, 0, 0.24);
+    }
+
+    .hero-visual img {
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      border-radius: 9px;
+      box-shadow: 0 0 0 2px #080b0d, 0 0 18px rgba(81, 169, 255, 0.18) inset;
+    }
+
+    .hero-visual::after {
+      inset: 12px;
+      border-radius: 9px;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,0.08), transparent 32%),
+        linear-gradient(180deg, transparent 42%, rgba(6, 10, 13, 0.86));
+    }
+
+    .metric {
+      border: 1px solid rgba(6, 10, 13, 0.92);
+      background: linear-gradient(180deg, rgba(27, 35, 39, 0.92), rgba(10, 15, 18, 0.94));
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.12),
+        0 2px 8px rgba(0, 0, 0, 0.72) inset;
+    }
+
+    .metric strong {
+      color: #ffc142;
+      text-shadow: 0 0 10px rgba(255, 174, 24, 0.48);
+    }
+
+    .btn {
+      border: 1px solid #9e805b;
+      background: linear-gradient(180deg, #fffdf7, #eadbc2);
+      box-shadow:
+        0 2px 1px rgba(255, 255, 255, 0.92) inset,
+        0 -3px 3px rgba(104, 72, 39, 0.18) inset,
+        0 4px 0 #a48865,
+        0 7px 12px rgba(76, 48, 21, 0.22);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 2px 1px rgba(255, 255, 255, 0.92) inset,
+        0 -3px 3px rgba(104, 72, 39, 0.18) inset,
+        0 5px 0 #a48865,
+        0 9px 14px rgba(76, 48, 21, 0.24);
+    }
+
+    .btn:active,
+    .copy-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 2px rgba(76, 48, 21, 0.28) inset;
+    }
+
+    .btn-primary {
+      border-color: #b8440d;
+      background: linear-gradient(180deg, #ff9c3f, #e4570d);
+      box-shadow:
+        0 2px 1px rgba(255, 255, 255, 0.42) inset,
+        0 -3px 3px rgba(116, 30, 0, 0.34) inset,
+        0 4px 0 #9c3608,
+        0 8px 14px rgba(117, 47, 9, 0.24);
+      text-shadow: 0 1px 1px rgba(95, 27, 0, 0.58);
+    }
+
+    .panel,
+    .skill-card,
+    .project,
+    .timeline-item,
+    .cert {
+      border: 1px solid #bca986;
+      background:
+        linear-gradient(115deg, rgba(255, 255, 255, 0.5), transparent 32%),
+        repeating-linear-gradient(0deg, rgba(111, 77, 39, 0.018) 0 1px, transparent 1px 5px),
+        linear-gradient(180deg, #fffdf7, #f0e4cf);
+      box-shadow:
+        0 2px 2px rgba(255, 255, 255, 0.92) inset,
+        0 -2px 3px rgba(100, 68, 34, 0.14) inset,
+        0 13px 22px rgba(75, 46, 20, 0.15),
+        0 3px 5px rgba(75, 46, 20, 0.12);
+    }
+
+    .skill-card::before,
+    .project::before,
+    .timeline-item::after,
+    .cert::before {
+      left: 12px;
+      right: 12px;
+      top: 10px;
+      height: 5px;
+      border: 1px solid rgba(128, 83, 32, 0.34);
+      border-radius: 99px;
+      background: linear-gradient(180deg, #f8c75c, #c97a17);
+      box-shadow: 0 1px 1px rgba(255,255,255,0.65) inset, 0 1px 2px rgba(76,43,14,0.25);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px) rotate(-0.15deg);
+      box-shadow:
+        0 2px 2px rgba(255, 255, 255, 0.92) inset,
+        0 -2px 3px rgba(100, 68, 34, 0.14) inset,
+        0 18px 28px rgba(75, 46, 20, 0.19),
+        0 4px 7px rgba(75, 46, 20, 0.14);
+    }
+
+    .tag,
+    .project-type {
+      border: 1px solid #b8a27c;
+      background: linear-gradient(180deg, #fffdf3, #e7d5b8);
+      box-shadow: 0 1px 0 #fff inset, 0 1px 2px rgba(71, 44, 18, 0.18);
+      color: #67401e;
+    }
+
+    .project.featured {
+      border-color: #9d8c6d;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.56), transparent 34%),
+        repeating-linear-gradient(0deg, rgba(71, 48, 25, 0.025) 0 1px, transparent 1px 5px),
+        linear-gradient(150deg, #fff4da, #e3cfaa);
+    }
+
+    .experience-summary,
+    .contact-card {
+      border: 1px solid #0a0e11;
+      background:
+        radial-gradient(circle at 16px 16px, #060809 0 2px, #7b8182 2.5px 4px, transparent 4.5px),
+        radial-gradient(circle at calc(100% - 16px) 16px, #060809 0 2px, #7b8182 2.5px 4px, transparent 4.5px),
+        linear-gradient(145deg, #42494c, #151a1e 58%, #2c3336);
+      box-shadow:
+        0 2px 2px rgba(255, 255, 255, 0.16) inset,
+        0 -3px 4px rgba(0, 0, 0, 0.6) inset,
+        0 16px 26px rgba(64, 39, 16, 0.26);
+    }
+
+    .contact-card .btn-secondary,
+    .contact-item {
+      border-color: #0a0e11;
+      background: linear-gradient(180deg, #343c40, #1b2125);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.14), 0 2px 5px rgba(0,0,0,0.5) inset;
+    }
+
+    .copy-btn {
+      border: 1px solid #0b0f11;
+      background: linear-gradient(180deg, #ff973a, #cd4508);
+      box-shadow: 0 1px 1px rgba(255,255,255,0.4) inset, 0 -2px 2px rgba(87,19,0,0.34) inset, 0 3px 0 #7f2c08;
+      text-shadow: 0 1px 1px rgba(75,18,0,0.58);
+    }
+
+    .section-kicker,
+    .kicker {
+      color: #08765f;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.68);
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        background: linear-gradient(180deg, #171c20, #30363a);
+        border-color: #101417;
+      }
+
+      .hero-visual {
+        padding: 9px;
+      }
+
+      .hero-visual img,
+      .hero-visual::after {
+        inset: 9px;
+        width: calc(100% - 18px);
+        height: calc(100% - 18px);
+      }
+    }
   </style>
 </head>
 
