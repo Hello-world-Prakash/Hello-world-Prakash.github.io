@@ -2,7 +2,7 @@ export const PROFILE = {
   name: 'Prakash Reddy',
   role: 'AI Engineer',
   email: 'prakashreddyd1816@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/prakashreddyd1816/',
+  linkedin: 'https://www.linkedin.com/in/prakash-d-812251301/',
   photo: null,
 }
 
