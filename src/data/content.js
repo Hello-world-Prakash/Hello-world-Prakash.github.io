@@ -117,6 +117,18 @@ export const CASE_STUDIES = [
     contribution:
       'Built Python AI applications and end-to-end RAG pipelines spanning document ingestion, chunking, embeddings, vector retrieval, grounding, and answer generation.',
     stack: ['FastAPI', 'LangChain', 'Hugging Face', 'FAISS / Chroma', 'Llama / Mistral / GPT-4'],
+    repositories: [
+      {
+        name: 'Healthcare RAG Assistant',
+        description: 'Local, citation-grounded document Q&A with FastAPI, LangChain, ChromaDB, and Ollama.',
+        url: 'https://github.com/Hello-world-Prakash/healthcare-rag-assistant',
+      },
+      {
+        name: 'PolicyAI Assistant',
+        description: 'Evidence-first policy retrieval demo with citations, refusal behavior, and synthetic data.',
+        url: 'https://github.com/Hello-world-Prakash/PolicyAI-Assistant',
+      },
+    ],
   },
   {
     number: 'II',
@@ -127,6 +139,18 @@ export const CASE_STUDIES = [
     contribution:
       'Developed agent workflows with LangChain, AutoGen, and CrewAI, then strengthened behavior with guardrails, validation, evaluation, and responsible AI practices.',
     stack: ['LangChain', 'AutoGen', 'CrewAI', 'Model evaluation', 'Structured output'],
+    repositories: [
+      {
+        name: 'AgentOps Governance Platform',
+        description: 'Governed enterprise agent workflows with policy enforcement, approvals, PII masking, and audit trails.',
+        url: 'https://github.com/Hello-world-Prakash/agentops-governance-platform',
+      },
+      {
+        name: 'Local Agentic AI Platform',
+        description: 'Local-first RAG platform with JWT access, document ingestion, validation, and audit memory.',
+        url: 'https://github.com/Hello-world-Prakash/local-agentic-ai-platform',
+      },
+    ],
   },
   {
     number: 'III',
@@ -137,6 +161,13 @@ export const CASE_STUDIES = [
     contribution:
       'Created reusable backend services and React interfaces, optimized SQL queries, and improved reliability through validation, logging, testing, and data reconciliation.',
     stack: ['Python', 'Flask', 'PostgreSQL', 'React', 'REST APIs'],
+    repositories: [
+      {
+        name: 'Trustworthy Finance RAG',
+        description: 'A finance-focused retrieval project exploring grounded and dependable AI-assisted workflows.',
+        url: 'https://github.com/Hello-world-Prakash/trustworthy-finance-rag',
+      },
+    ],
   },
 ]
 

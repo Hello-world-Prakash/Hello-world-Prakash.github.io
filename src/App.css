@@ -1281,6 +1281,60 @@
   text-transform: uppercase;
 }
 
+.case-scroll__repositories {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+}
+
+.case-scroll__repository-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.case-scroll__repository {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88px;
+  padding: 16px 18px;
+  color: #35241a;
+  border: 1px solid rgba(92, 55, 31, 0.34);
+  background: rgba(255, 246, 212, 0.3);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.case-scroll__repository:hover,
+.case-scroll__repository:focus-visible {
+  color: #24170f;
+  border-color: rgba(92, 55, 31, 0.7);
+  background: rgba(255, 249, 225, 0.58);
+  transform: translateY(-2px);
+}
+
+.case-scroll__repository span {
+  display: grid;
+  gap: 6px;
+}
+
+.case-scroll__repository strong {
+  font: 700 13px/1.3 var(--sans);
+}
+
+.case-scroll__repository small {
+  max-width: 460px;
+  color: #584536;
+  font: 500 11px/1.55 var(--sans);
+}
+
+.case-scroll__repository i {
+  color: #754829;
+  font: normal 600 22px/1 var(--sans);
+}
+
 /* Journey */
 .journey {
   position: relative;
@@ -1868,6 +1922,14 @@
 
   .case-scroll__stack {
     grid-column: 1;
+  }
+
+  .case-scroll__repositories {
+    grid-column: 1;
+  }
+
+  .case-scroll__repository-grid {
+    grid-template-columns: 1fr;
   }
 
   .manifesto__aside {
