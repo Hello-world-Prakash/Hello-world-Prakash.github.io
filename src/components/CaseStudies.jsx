@@ -53,6 +53,30 @@ function CaseStudies() {
                     </span>
                   </button>
 
+                  {study.repositories?.length > 0 && (
+                    <div className="case-scroll__repositories">
+                      <p className="case-scroll__label">Related public projects</p>
+                      <div className="case-scroll__repository-grid">
+                        {study.repositories.map((repository) => (
+                          <a
+                            key={repository.url}
+                            className="case-scroll__repository"
+                            href={repository.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${repository.name} GitHub repository (opens in a new tab)`}
+                          >
+                            <span>
+                              <strong>{repository.name}</strong>
+                              <small>{repository.description}</small>
+                            </span>
+                            <i aria-hidden="true">↗</i>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   <div id={panelId} className="case-scroll__reveal" aria-hidden={!isOpen}>
                     <div className="case-scroll__reveal-inner">
                       <div className="case-scroll__body" data-number={study.number}>
@@ -67,29 +91,6 @@ function CaseStudies() {
                         <ul className="case-scroll__stack" aria-label={`${study.title} technology stack`}>
                           {study.stack.map((item) => <li key={item}>{item}</li>)}
                         </ul>
-                        {study.repositories?.length > 0 && (
-                          <div className="case-scroll__repositories">
-                            <p className="case-scroll__label">Related public projects</p>
-                            <div className="case-scroll__repository-grid">
-                              {study.repositories.map((repository) => (
-                                <a
-                                  key={repository.url}
-                                  className="case-scroll__repository"
-                                  href={repository.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  aria-label={`${repository.name} GitHub repository (opens in a new tab)`}
-                                >
-                                  <span>
-                                    <strong>{repository.name}</strong>
-                                    <small>{repository.description}</small>
-                                  </span>
-                                  <i aria-hidden="true">↗</i>
-                                </a>
-                              ))}
-                            </div>
-                          </div>
-                        )}
                       </div>
                     </div>
                   </div>
