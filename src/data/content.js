@@ -120,7 +120,7 @@ export const CASE_STUDIES = [
     repositories: [
       {
         name: 'Healthcare RAG Assistant',
-        description: 'Local, citation-grounded document Q&A with FastAPI, LangChain, ChromaDB, and Ollama.',
+        description: 'Patient-scoped document Q&A with FastAPI, LangChain, ChromaDB, and Ollama.',
         url: 'https://github.com/Hello-world-Prakash/healthcare-rag-assistant',
       },
       {
@@ -164,7 +164,7 @@ export const CASE_STUDIES = [
     repositories: [
       {
         name: 'Trustworthy Finance RAG',
-        description: 'A finance-focused retrieval project exploring grounded and dependable AI-assisted workflows.',
+        description: 'An experimental finance-focused retrieval project and its implementation.',
         url: 'https://github.com/Hello-world-Prakash/trustworthy-finance-rag',
       },
     ],

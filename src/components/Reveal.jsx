@@ -1,23 +1,21 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 function Reveal({ children, className = '', delay = 0 }) {
   const elementRef = useRef(null)
   const reducedMotion = useReducedMotion()
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const element = elementRef.current
     if (!element) return
 
-    if (reducedMotion) {
-      element.classList.add('is-visible')
-      return
-    }
+    if (reducedMotion) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          element.classList.add('is-visible')
+          setVisible(true)
           observer.disconnect()
         }
       },
@@ -31,7 +29,7 @@ function Reveal({ children, className = '', delay = 0 }) {
   return (
     <div
       ref={elementRef}
-      className={`reveal ${className}`}
+      className={`reveal ${visible || reducedMotion ? 'is-visible' : ''} ${className}`}
       style={{ '--reveal-delay': `${delay}ms` }}
     >
       {children}

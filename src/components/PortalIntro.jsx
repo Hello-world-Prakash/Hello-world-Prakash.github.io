@@ -6,8 +6,10 @@ function PortalIntro() {
   const [visible, setVisible] = useState(true)
   const [closing, setClosing] = useState(false)
   const finishTimer = useRef()
+  const dialogRef = useRef(null)
 
   const finish = useCallback(() => {
+    dialogRef.current?.close()
     setVisible(false)
   }, [])
 
@@ -27,6 +29,8 @@ function PortalIntro() {
     }
 
     const previousOverflow = document.body.style.overflow
+    const dialog = dialogRef.current
+    if (!dialog.open) dialog.showModal()
     document.body.style.overflow = 'hidden'
     const closeTimer = window.setTimeout(() => setClosing(true), 2850)
     finishTimer.current = window.setTimeout(finish, 3290)
@@ -34,6 +38,7 @@ function PortalIntro() {
     return () => {
       window.clearTimeout(closeTimer)
       window.clearTimeout(finishTimer.current)
+      dialog.close()
       document.body.style.overflow = previousOverflow
     }
   }, [finish, reducedMotion, visible])
@@ -41,7 +46,7 @@ function PortalIntro() {
   if (!visible) return null
 
   return (
-    <div className={`portal-intro ${closing ? 'is-closing' : ''}`}>
+    <dialog ref={dialogRef} className={`portal-intro ${closing ? 'is-closing' : ''}`} aria-label="Opening portfolio" onCancel={event => { event.preventDefault(); close() }}>
       <button className="portal-intro__skip" type="button" onClick={close}>
         Skip intro
       </button>
@@ -72,7 +77,7 @@ function PortalIntro() {
         <span>Focus.</span> Release. Build.
       </p>
       <p className="sr-only">Opening Prakash Reddy&apos;s AI engineering portfolio.</p>
-    </div>
+    </dialog>
   )
 }
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prakash9121.github.io/sitemap.xml
+Sitemap: https://hello-world-prakash.github.io/sitemap.xml
