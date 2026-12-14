@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import NavigationHero from './NavigationHero'
 import PortalIntro from './PortalIntro'
 import FeaturedProject from './FeaturedProject'
+import EvidenceLab from './EvidenceLab'
 import WorkScrolls from './WorkScrolls'
 import CraftGallery from './CraftGallery'
 import Reveal from './Reveal'
@@ -36,6 +37,7 @@ function Journal() {
           <a href="/resume.html" target="_blank" rel="noreferrer"><span>The essentials</span><p>View my résumé <i aria-hidden="true">↗</i></p></a>
         </section>
         <FeaturedProject />
+        <EvidenceLab />
         <WorkScrolls />
         <section id="intro" className="journal-belief wrap">
           <p className="kicker">Dharma / A working principle</p>

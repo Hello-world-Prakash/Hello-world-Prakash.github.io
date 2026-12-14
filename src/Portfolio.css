@@ -402,3 +402,27 @@
   .atlas-hero__role { font-size: clamp(16px, 4.4vw, 21px); }
   .fieldbook__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Evidence lab */
+.evidence-lab { background: #10191c; border-top: 1px solid var(--rule); }
+.evidence-lab__surface { padding: clamp(18px, 4vw, 44px); background: #f7f0e2; color: #252921; border-top: 4px solid #a07b46; }
+.evidence-lab__eyebrow { margin: 0 0 10px; color: #5d421e; font: 700 11px/1.45 var(--sans); letter-spacing: .10em; text-transform: uppercase; }
+.evidence-lab__controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.evidence-lab__controls button { min-height: 44px; max-width: 100%; background: #fff9ed; color: #312e26; border: 1px solid #b09d7a; padding: 8px 13px; text-align: left; font: 600 13px/1.4 var(--sans); cursor: pointer; }
+.evidence-lab__controls button[aria-pressed="true"] { color: #fffaf0; background: #2b3834; border-color: #2b3834; }
+.evidence-lab__surface button:focus-visible { outline: 2px solid #67471f; outline-offset: 3px; }
+.evidence-lab__question { margin: 24px 0 15px; }
+.evidence-lab__question h3 { margin: 0; color: #232c27; font: 600 clamp(23px, 3.6vw, 36px)/1.14 var(--serif); }
+.evidence-lab__question p,.evidence-lab__hint,.evidence-lab__footnote { margin: 7px 0 0; color: #53493a; font: 400 13px/1.55 var(--sans); }
+.evidence-lab__comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.evidence-lab__answer { padding: 16px; border: 1px solid #cab695; background: #fff9ee; }
+.evidence-lab__answer--checked { border-color: #75867d; background: #e9eee5; }
+.evidence-lab__answer h4 { margin: 0 0 9px; font: 700 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.evidence-lab__answer > p:first-of-type { margin: 0; font: 600 20px/1.25 var(--serif); }
+.evidence-lab__citation { border: 0; background: transparent; color: #3c492d; min-height: 44px; padding: 6px 0; font: 700 13px/1.4 var(--sans); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.evidence-lab__sources { margin-top: 22px; }
+.evidence-lab__source { margin-top: 12px; background: #fffaf0; border-left: 3px solid #8d6838; padding: 14px 16px; }
+.evidence-lab__source p { margin-top: 0; }
+.evidence-lab__source blockquote { margin: 8px 0; font: italic 500 18px/1.35 var(--serif); }
+.evidence-lab__footnote { margin-top: 18px; }
+@media (max-width: 620px) { .evidence-lab__comparison { grid-template-columns: minmax(0,1fr); } }

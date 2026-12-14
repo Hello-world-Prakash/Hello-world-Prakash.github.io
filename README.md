@@ -8,6 +8,7 @@ A personal AI engineering portfolio with a Ramayana-inspired visual language: op
 
 - A short, skippable arrow-and-portal entrance once per browser tab session; reduced-motion preferences skip it.
 - A fixed navigation bar and a native full-screen mobile menu with keyboard focus containment.
+- Break the Answer: three fictional handbook questions comparing keyword ranking with date, scope, and topic checks. It runs in the browser without an API or model.
 - A featured public project, AgentOps Governance Platform, with an interactive decision walkthrough.
 - Scannable case-study cards with the problem, contribution, validation evidence, and related public projects.
 - Five selectable visual chapters connecting engineering practice to knowledge, bridges, precision, reliability, and scale.
@@ -30,7 +31,7 @@ Open the local address printed by Vite, normally `http://localhost:5173`.
 npm run check
 ```
 
-This runs ESLint and a production build. GitHub Actions runs the same checks before publishing pushes to `main` to GitHub Pages.
+This runs ESLint, the evidence lab’s scenario tests, and a production build. GitHub Actions runs the same checks before publishing pushes to `main` to GitHub Pages.
 
 ## Source structure
 
