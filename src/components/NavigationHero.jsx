@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { PROFILE } from '../data/content'
+import { PROFILE, EXPERIENCE } from '../data/content'
 
 const NAV_ITEMS = [
   { label: 'Work', href: '#work' },
@@ -54,16 +54,17 @@ function NavigationHero() {
       <header id="home" className="atlas-hero">
         <div className="atlas-hero__art" aria-hidden="true" /><div className="atlas-hero__wash" aria-hidden="true" />
         <div className="atlas-hero__content wrap">
-          <p className="kicker"><span className="fine-line" />Prakash Reddy · AI Engineer</p>
+          <p className="kicker"><span className="fine-line" />{PROFILE.name} · The Engineering Fieldbook</p>
           <h1>Intelligence,<br /><em>with intention.</em></h1>
-          <p className="atlas-hero__description">I build generative AI systems that connect<br className="desktop-break" /> knowledge to action. With evidence. With care.</p>
+          <p className="atlas-hero__role">{EXPERIENCE[0].role}</p>
+          <p className="atlas-hero__description">I build enterprise AI tools that help people find answers they can verify and keep humans in control of sensitive decisions.</p>
           <div className="atlas-hero__actions">
-            <a className="gold-button" href="#work">Explore my work <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href="#journey">The story so far <span aria-hidden="true">↓</span></a>
+            <a className="gold-button" href="#work">View projects <span aria-hidden="true">↓</span></a>
+            <a className="fieldbook-outline" href="/resume.html">View résumé <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div className="atlas-hero__annotation"><span>01 / Sankalpa</span><p>Every great journey<br />begins with purpose.</p></div>
-        <div className="atlas-hero__bottom wrap"><span>Inspired by the Ramayana.<br /><strong>Built for what comes next.</strong></span><a href="#work">Enter the journal <span aria-hidden="true">↓</span></a><span className="atlas-hero__folio">THE ENGINEERING JOURNAL / 2026</span></div>
+        <div className="atlas-hero__bottom wrap"><span>Inspired by the Ramayana.<br /><strong>Built for what comes next.</strong></span><a href="#work">Featured project <span aria-hidden="true">↓</span></a><span className="atlas-hero__folio">THE ENGINEERING FIELDBOOK</span></div>
       </header>
     </>
   )

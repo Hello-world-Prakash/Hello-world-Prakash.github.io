@@ -109,13 +109,33 @@ export const CAPABILITIES = [
 
 export const CASE_STUDIES = [
   {
-    number: 'I',
+    number: '01',
+    category: 'Enterprise AI · Confidential',
+    title: 'Engineering Knowledge Assistant',
+    summary:
+      'Engineers needed a faster way to find answers across scattered product documentation.',
+    contribution:
+      'Designed FastAPI orchestration around existing Azure AI Search indexes and returned citations so readers could verify answers.',
+    evidence:
+      'Prepared checks for grounded answers and scoped access. The related demo uses synthetic data to show how answers cite sources or abstain.',
+    stack: ['FastAPI', 'Azure AI Search', 'Azure OpenAI', 'RAG'],
+    repositories: [
+      {
+        name: 'PolicyAI Assistant',
+        description: 'A separate public demo of citation-backed retrieval and refusal.',
+        url: 'https://github.com/Hello-world-Prakash/PolicyAI-Assistant',
+      },
+    ],
+  },
+  {
+    number: '02',
     category: 'Enterprise healthcare · Confidential',
     title: 'Healthcare Knowledge Retrieval',
     summary:
       'A grounded generative AI platform designed to make complex healthcare knowledge easier to retrieve and use.',
     contribution:
       'Built Python AI applications and end-to-end RAG pipelines spanning document ingestion, chunking, embeddings, vector retrieval, grounding, and answer generation.',
+    evidence: 'The related public assistant demonstrates document Q&A with patient-scoped retrieval.',
     stack: ['FastAPI', 'LangChain', 'Hugging Face', 'FAISS / Chroma', 'Llama / Mistral / GPT-4'],
     repositories: [
       {
@@ -131,13 +151,14 @@ export const CASE_STUDIES = [
     ],
   },
   {
-    number: 'II',
+    number: '03',
     category: 'Enterprise AI · Confidential',
     title: 'Agentic Document Workflows',
     summary:
       'Multi-step AI workflows that coordinate retrieval, tool use, validation, and structured responses.',
     contribution:
       'Developed agent workflows with LangChain, AutoGen, and CrewAI, then strengthened behavior with guardrails, validation, evaluation, and responsible AI practices.',
+    evidence: 'The public AgentOps walkthrough lets you compare a permitted recommendation, required human review, and a blocked request.',
     stack: ['LangChain', 'AutoGen', 'CrewAI', 'Model evaluation', 'Structured output'],
     repositories: [
       {
@@ -153,13 +174,14 @@ export const CASE_STUDIES = [
     ],
   },
   {
-    number: 'III',
+    number: '04',
     category: 'Financial services · Client engagement',
     title: 'Full-Stack Banking Services',
     summary:
       'Enterprise applications supporting banking transactions, reporting, and data processing workflows.',
     contribution:
       'Created reusable backend services and React interfaces, optimized SQL queries, and improved reliability through validation, logging, testing, and data reconciliation.',
+    evidence: 'Supported API testing and data reconciliation. The linked retrieval experiment is separate from the banking application.',
     stack: ['Python', 'Flask', 'PostgreSQL', 'React', 'REST APIs'],
     repositories: [
       {

@@ -1,4 +1,4 @@
-# Prakash Reddy — The Engineering Journal
+# Prakash Reddy — The Engineering Fieldbook
 
 A personal AI engineering portfolio with a Ramayana-inspired visual language: open landscapes, ink, old gold, and interactive parchment.
 
@@ -6,10 +6,10 @@ A personal AI engineering portfolio with a Ramayana-inspired visual language: op
 
 ## The experience
 
-- A short, skippable arrow-and-portal entrance on each refresh; reduced-motion preferences skip it.
+- A short, skippable arrow-and-portal entrance once per browser tab session; reduced-motion preferences skip it.
 - A fixed navigation bar and a native full-screen mobile menu with keyboard focus containment.
 - A featured public project, AgentOps Governance Platform, with an interactive decision walkthrough.
-- Expandable work scrolls with public project links visible even when the scroll is closed.
+- Scannable case-study cards with the problem, contribution, validation evidence, and related public projects.
 - Five selectable visual chapters connecting engineering practice to knowledge, bridges, precision, reliability, and scale.
 - A résumé-grounded career timeline, education, certifications, and direct contact links.
 - A [public résumé](https://hello-world-prakash.github.io/resume.html) with browser print / save-as-PDF support.
@@ -37,7 +37,7 @@ This runs ESLint and a production build. GitHub Actions runs the same checks bef
 - `src/components/Journal.jsx`: page composition, journey, credentials, and contact.
 - `src/components/NavigationHero.jsx`: navigation and opening landscape.
 - `src/components/FeaturedProject.jsx`: synthetic governance walkthrough.
-- `src/components/WorkScrolls.jsx`: expandable professional case studies.
+- `src/components/WorkScrolls.jsx`: professional case-study cards.
 - `src/components/CraftGallery.jsx`: visual chapters and tool index.
 - `src/components/PortalIntro.jsx`: accessible, skippable entrance.
 - `src/components/Reveal.jsx`: state-driven scroll reveals.
@@ -68,7 +68,7 @@ When changing the experience, verify:
 2. At desktop, tablet, and mobile widths, navigation stays visible and does not clip.
 3. Mobile menu focus stays in the dialog; closing restores page scrolling.
 4. All three decision examples and four workflow stages update visibly.
-5. Work scrolls can open and close repeatedly without disappearing.
+5. Fieldbook cards keep their problem, contribution, evidence, and project links visible at every viewport.
 6. All five craft chapters show their matching content without overlap.
 7. Résumé, contact, source, and internal chapter links resolve correctly.
 8. Reduced motion is respected, and the page has no horizontal overflow.

@@ -24,8 +24,8 @@ function FeaturedProject() {
       <div className="featured__art" aria-hidden="true" />
       <div className="wrap">
         <Reveal className="section-intro">
-          <div><p className="kicker">01 / Karya <span>Selected work</span></p><h2 id="featured-title">A little wonder.<br /><em>A lot of engineering.</em></h2></div>
-          <p>The craft becomes real in the decisions.<br />Here is one you can follow.</p>
+          <div><p className="kicker">01 / Karya <span>Selected work</span></p><h2 id="featured-title">Selected work.<br /><em>Start with a decision.</em></h2></div>
+          <p>Try three synthetic claims and see when the agent can recommend an action, when a human must review it, and when the system blocks it.</p>
         </Reveal>
         <div className="featured__composition">
           <Reveal className="featured__story">

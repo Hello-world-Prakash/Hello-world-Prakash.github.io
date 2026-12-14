@@ -370,3 +370,35 @@
  .sample-claim { grid-template-columns: 1fr; }
  .sample-claim p { grid-column: 1; }
 }
+
+/* The Engineering Fieldbook */
+.atlas-hero h1 { margin-bottom: 20px; font-size: clamp(62px, 7vw, 106px); }
+.atlas-hero__role { margin: 0 0 10px; color: #f1dfbd; font: 600 clamp(17px, 2vw, 23px)/1.4 var(--sans); max-width: 510px; }
+.atlas-hero__actions { gap: 14px; margin-top: 28px; }
+.fieldbook-outline { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 48px; padding: 10px 19px; border: 1px solid #dec186; color: #fff1d8; background: #11191dd9; font: 600 14px/1.4 var(--sans); text-decoration: none; }
+.fieldbook-outline:hover { background: #2e2920; }
+.fieldbook { background: #f4efe5; color: #242822; border-top: 1px solid #c8b894; }
+.fieldbook__intro h2 { color: #242822; }
+.fieldbook__intro h2 em,.fieldbook__intro .kicker { color: #765121; }
+.fieldbook__intro > p { color: #504b41; }
+.fieldbook__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 30px); }
+.fieldbook-card { display: flex; flex-direction: column; min-width: 0; background: #fffcf5; border: 1px solid #d9cbb2; border-top: 3px solid #95703c; padding: clamp(18px, 3vw, 32px); }
+.fieldbook-card__index { display: flex; justify-content: space-between; gap: 12px; color: #674c29; font: 600 11px/1.55 var(--sans); letter-spacing: .11em; text-transform: uppercase; }
+.fieldbook-card h3 { margin: 14px 0 18px; color: #222923; font: 600 clamp(28px, 3.2vw, 39px)/1.08 var(--serif); }
+.fieldbook-card__steps { display: grid; gap: 13px; margin: 0 0 20px; }
+.fieldbook-card__steps > div { border-top: 1px solid #e7ddcb; padding-top: 10px; }
+.fieldbook-card__steps dt { color: #6b4a1b; font: 700 12px/1.35 var(--sans); }
+.fieldbook-card__steps dd { margin: 4px 0 0; color: #3c4039; font: 400 15px/1.65 var(--sans); }
+.fieldbook-card__tags { display: flex; flex-wrap: wrap; column-gap: 7px; row-gap: 6px; list-style: none; padding: 0; margin: auto 0 16px; }
+.fieldbook-card__tags li { background: #ede5d4; color: #493f2b; padding: 4px 8px; font: 600 11px/1.3 var(--sans); }
+.fieldbook-card__links { display: flex; flex-wrap: wrap; gap: 2px 16px; border-top: 1px solid #e7ddcb; padding-top: 8px; }
+.fieldbook-card__links a { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; color: #4c391b; font: 650 13px/1.5 var(--sans); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fieldbook-card__links a:focus-visible { outline: 2px solid #765121; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .atlas-hero__content { padding-block: clamp(145px, 39vw, 260px) 118px; }
+  .atlas-hero h1 { font-size: clamp(46px, 12vw, 72px); }
+  .atlas-hero__actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .atlas-hero__actions .gold-button, .fieldbook-outline { min-height: 44px; padding: 10px 12px; font-size: 12px; }
+  .atlas-hero__role { font-size: clamp(16px, 4.4vw, 21px); }
+  .fieldbook__grid { grid-template-columns: minmax(0, 1fr); }
+}

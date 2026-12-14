@@ -1,14 +1,29 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
+const INTRO_KEY = 'portfolio-intro-seen'
+
+function shouldPlayIntro() {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) !== 'yes'
+  } catch {
+    return true
+  }
+}
+
 function PortalIntro() {
   const reducedMotion = useReducedMotion()
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(shouldPlayIntro)
   const [closing, setClosing] = useState(false)
   const finishTimer = useRef()
   const dialogRef = useRef(null)
 
   const finish = useCallback(() => {
+    try {
+      sessionStorage.setItem(INTRO_KEY, 'yes')
+    } catch {
+      // The animation remains skippable if storage is unavailable.
+    }
     dialogRef.current?.close()
     setVisible(false)
   }, [])
