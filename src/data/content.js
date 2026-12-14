@@ -173,18 +173,25 @@ export const CASE_STUDIES = [
 
 export const EXPERIENCE = [
   {
-    period: 'Dec 2024 — Present',
+    period: 'Sep 2026 — Present',
+    role: 'AI-Native Forward Deployed Engineer',
+    company: 'Artizent',
+    detail:
+      'Contributed to a documentation-grounded knowledge assistant using Azure OpenAI and Azure AI Search. Designed workflow configuration and data storage prototypes, and documented validation and deployment readiness.',
+  },
+  {
+    period: 'Sep 2025 — Aug 2026',
     role: 'Generative AI Engineer',
     company: 'McKesson',
     location: 'Irving, Texas',
     detail:
-      'Building healthcare knowledge-retrieval applications, RAG services, agentic workflows, evaluation systems, and production AI infrastructure.',
+      'Built Python and FastAPI services for healthcare knowledge retrieval, with RAG, agentic workflows, output validation, and evaluation.',
   },
   {
-    period: 'Jan 2021 — Nov 2023',
+    period: 'Jan 2022 — Nov 2023',
     role: 'Junior Full-Stack Python Developer',
     company: 'Vensphere Technologies',
-    location: 'Bangalore, India',
+    location: 'Bengaluru, India',
     detail:
       'Delivered Python, Flask, PostgreSQL, and React applications for a Bank of Africa client engagement.',
   },

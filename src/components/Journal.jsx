@@ -31,7 +31,7 @@ function Journal() {
       <NavigationHero />
       <main id="main-content">
         <section className="colophon wrap" aria-label="At a glance">
-          <div><span>Currently</span><p>Generative AI Engineer <strong>@ McKesson</strong></p></div>
+          <div><span>Currently</span><p>{EXPERIENCE[0].role} <strong>@ {EXPERIENCE[0].company}</strong></p></div>
           <div><span>My focus</span><p>Grounded AI. Reliable systems.</p></div>
           <a href="/resume.html" target="_blank" rel="noreferrer"><span>The essentials</span><p>View my résumé <i aria-hidden="true">↗</i></p></a>
         </section>
@@ -47,7 +47,7 @@ function Journal() {
           <div className="journal-journey__art" aria-hidden="true" />
           <div className="wrap journal-journey__grid">
             <Reveal className="journal-journey__intro"><p className="kicker">03 / Yatra <span>The journey</span></p><h2 id="journey-title">A path shaped<br /><em>by building.</em></h2><p>From Python services and cloud infrastructure to grounded generative AI.</p><a className="text-link" href="/resume.html" target="_blank" rel="noreferrer">Read the résumé <span aria-hidden="true">↗</span></a></Reveal>
-            <div className="career-timeline">{EXPERIENCE.map((item, index) => <Reveal className="career-step" key={item.company}><span className="career-step__dot" aria-hidden="true" /><p className="career-step__period">{item.period}{index === 0 && <span>Current chapter</span>}</p><h3>{item.role}</h3><p className="career-step__company">{item.company} <span>· {item.location}</span></p><p className="career-step__detail">{item.detail}</p></Reveal>)}</div>
+            <div className="career-timeline">{EXPERIENCE.map((item, index) => <Reveal className="career-step" key={item.company}><span className="career-step__dot" aria-hidden="true" /><p className="career-step__period">{item.period}{index === 0 && <span>Current chapter</span>}</p><h3>{item.role}</h3><p className="career-step__company">{item.company}{item.location && <span> · {item.location}</span>}</p><p className="career-step__detail">{item.detail}</p></Reveal>)}</div>
           </div>
         </section>
         <section id="education" className="journal-education journal-section">
